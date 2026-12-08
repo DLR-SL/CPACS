@@ -35,7 +35,10 @@ EXAMPLE_FILES = [
 
 # Semantic Versioning 2.0.0; pre-release identifiers in lower case, so that
 # 3.6.0-dev < 3.6.0-rc.1 < 3.6.0 in the order the specification defines.
-SCHEMA_VERSION = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-(dev|rc\.[1-9]\d*))?")
+# A project schema appends its name and its own version as build metadata:
+# 3.6.0-dev+arcade.0.2.0-dev is version 0.2.0-dev of the project arcade, based on CPACS 3.6.0-dev.
+VERSION = r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-(dev|rc\.[1-9]\d*))?"
+SCHEMA_VERSION = re.compile(rf"{VERSION}(\+[a-z][a-z0-9]*\.{VERSION})?")
 
 DDUE = "http://ddue.schemas.microsoft.com/authoring/2003/5"
 XSD = "http://www.w3.org/2001/XMLSchema"
@@ -141,7 +144,8 @@ def test_schema_states_its_version() -> None:
     version = etree.parse(str(SCHEMA)).getroot().get("version")
     assert version, "xsd:schema carries no version attribute, see development/release.md"
     assert SCHEMA_VERSION.fullmatch(version), (
-        f"xsd:schema/@version {version!r} is not of the form X.Y.Z, X.Y.Z-dev or X.Y.Z-rc.N"
+        f"xsd:schema/@version {version!r} is not of the form X.Y.Z, X.Y.Z-dev or X.Y.Z-rc.N, "
+        "in a project schema followed by +<project>.<version of the same form>"
     )
 
 

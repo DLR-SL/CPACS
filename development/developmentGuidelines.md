@@ -41,7 +41,7 @@ Furthermore, we should avoid using mathematical symbols or abbreviations as thei
 
 ## Version of the schema
 
-The CPACS version of the schema is stated in one place: the `version` attribute on the root element `xsd:schema`, for example `<xsd:schema … version="3.6.0-dev">`. Tools that need the version, such as TiGL comparing a dataset's `cpacsVersion` with the CPACS version it was built against, read it there, not from the release notes or other documentation text, which may be reworded at any time. Project branches that extend the schema keep the version they are based on. How the attribute changes over a release is described in [the release process](release.md).
+The CPACS version of the schema is stated in one place: the `version` attribute on the root element `xsd:schema`, for example `<xsd:schema … version="3.6.0-dev">`. Tools that need the version, such as TiGL comparing a dataset's `cpacsVersion` with the CPACS version it was built against, read it there, not from the release notes or other documentation text, which may be reworded at any time. Project branches that extend the schema keep the version they are based on and append their own, for example `3.6.0-dev+arcade.0.2.0-dev`, see [Versions of project schemas](release.md#versions-of-project-schemas). How the attribute changes over a release is described in [the release process](release.md).
 
 ## Documentation of elements and attributes
 
