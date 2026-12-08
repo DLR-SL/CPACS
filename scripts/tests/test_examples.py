@@ -36,7 +36,7 @@ EXAMPLE_FILES = [
 # Semantic Versioning 2.0.0; pre-release identifiers in lower case, so that
 # 3.6.0-dev < 3.6.0-rc.1 < 3.6.0 in the order the specification defines.
 # A project schema appends its name and its own version as build metadata:
-# 3.6.0-dev+arcade.0.2.0-dev is version 0.2.0-dev of the project arcade, based on CPACS 3.6.0-dev.
+# 3.6.0-dev+myproject.0.2.0-dev is version 0.2.0-dev of the project myproject, based on CPACS 3.6.0-dev.
 VERSION = r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-(dev|rc\.[1-9]\d*))?"
 SCHEMA_VERSION = re.compile(rf"{VERSION}(\+[a-z][a-z0-9]*\.{VERSION})?")
 

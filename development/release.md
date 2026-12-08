@@ -29,9 +29,9 @@ A project that extends the schema on its own branch keeps the CPACS version it i
 
 | Stage | `version` |
 | ---------- | ---------- |
-| Project arcade working towards its version 0.2.0, based on develop | `3.6.0-dev+arcade.0.2.0-dev` |
-| Version 0.2.0 of the project schema | `3.6.0-dev+arcade.0.2.0` |
-| Version 0.3.0, after merging the CPACS release 3.6.0 | `3.6.0+arcade.0.3.0` |
+| Project myproject working towards its version 0.2.0, based on develop | `3.6.0-dev+myproject.0.2.0-dev` |
+| Version 0.2.0 of the project schema | `3.6.0-dev+myproject.0.2.0` |
+| Version 0.3.0, after merging the CPACS release 3.6.0 | `3.6.0+myproject.0.3.0` |
 
 The part before the `+` changes only when the project merges another CPACS version, the part after it only with the project schema. The project name consists of lower-case letters and digits and starts with a letter; the project version takes the same form as the CPACS version. Semantic Versioning ignores build metadata when comparing versions, so tools treat a project schema like the CPACS version it is based on; the order of two project versions has to be determined from the part after the `+`. The table in the documentation of `cpacsType` repeats the complete string. When project developments are integrated into the official CPACS, the part from the `+` on is not taken over.
  
