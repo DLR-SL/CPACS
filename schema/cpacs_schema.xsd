@@ -3963,12 +3963,15 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic loads</ddue:para>
+                        <ddue:para>Aerodynamic coefficients of an aerodynamic load case</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Description of the aerodynamic loads
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                <ddue:codeInline>&lt;angleOfAttack&gt;</ddue:codeInline> and <ddue:codeInline>&lt;angleOfSideslip&gt;</ddue:codeInline> are the angles the coefficients belong to.
+                                They define the direction of the aerodynamic axes and are therefore needed to convert the coefficients to forces and moments.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -3978,26 +3981,22 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="angleOfAttack" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Angle of attack [deg]
-                            </xsd:documentation>
+                            <xsd:documentation>Angle of attack, positive for a free stream from below [deg]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="angleOfSideslip" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Angle of sideslip [deg]
-                            </xsd:documentation>
+                            <xsd:documentation>Sideslip angle, positive for a free stream from the right [deg]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="vehicle" minOccurs="0" type="aeroDataVehicleType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic loads of the complete vehicle</xsd:documentation>
+                            <xsd:documentation>Coefficients of the complete aircraft and their breakdown</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="components" minOccurs="0" type="aeroDataComponentsType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic loads broken down by component</xsd:documentation>
+                            <xsd:documentation>Coefficients of individual components, e.g. control surfaces</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -4010,12 +4009,33 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic coefficients</ddue:para>
+                        <ddue:para>Aerodynamic coefficients in a single flight state</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            A set of aerodynamic coefficients in the aerodynamic coordinate system
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Force coefficients along and moment coefficients about the axes d, s and l of the aerodynamic coordinate system, with one value per element.
+                                The directions and signs of the axes are defined in section 4.2 of <ddue:codeInline>cpacsType</ddue:codeInline>, the coefficients in <ddue:codeInline>aeroPerformanceMapType</ddue:codeInline>.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Reference values</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The reference area, the reference length and the moment reference point depend on where the coefficients are given:
+                            </ddue:para>
+                            <ddue:list class="bullet">
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        Coefficients of the aircraft, a wing, a segment or a component refer to the reference values of the model (<ddue:codeInline>.../model/reference</ddue:codeInline>, see <ddue:codeInline>referenceType</ddue:codeInline>).
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        Coefficients of a strip or a chordwise part refer to the values in its <ddue:codeInline>&lt;reference&gt;</ddue:codeInline> (see <ddue:codeInline>coefficientReferenceType</ddue:codeInline>).
+                                    </ddue:para>
+                                </ddue:listItem>
+                            </ddue:list>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -4025,53 +4045,37 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="cd" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Drag coefficient in aerodynamic
-                                coordinates
-                            </xsd:documentation>
+                            <xsd:documentation>Drag coefficient, along the d-axis (direction of the free stream) [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cs" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Coefficient of the side force vector in
-                                aerodynamic coordinates (perpendicular
-                                to lift and drag)
-                            </xsd:documentation>
+                            <xsd:documentation>Side force coefficient, along the s-axis (to the right) [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cl" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Lift coefficient in aerodynamic
-                                coordinates
-                            </xsd:documentation>
+                            <xsd:documentation>Lift coefficient, along the l-axis (upwards) [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cmd" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Aerodynamic moment around d-axis of the aerodynamic coordinate system
-                            </xsd:documentation>
+                            <xsd:documentation>Rolling moment coefficient, about the d-axis [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cms" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Aerodynamic moment around s-axis of the aerodynamic coordinate system
-                            </xsd:documentation>
+                            <xsd:documentation>Pitching moment coefficient, about the s-axis [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cml" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Aerodynamic moment around l-axis of the aerodynamic coordinate system
-                            </xsd:documentation>
+                            <xsd:documentation>Yawing moment coefficient, about the l-axis [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="dragContributions" minOccurs="0" type="dragContributionsType">
                         <xsd:annotation>
-                            <xsd:documentation>Breakdown of the drag coefficient into its contributions</xsd:documentation>
+                            <xsd:documentation>Contributions to the drag coefficient</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -4084,12 +4088,16 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Specification</ddue:para>
+                        <ddue:para>Flight state of an aerodynamic load case</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Specification of the vehicle properties and dynamics
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                The flight state consists of the flow condition, the rotational rates, the configuration of the aircraft and its mass.
+                                Either the angle of attack is given or the lift coefficient the aircraft has to reach.
+                                In the second case, the resulting angle of attack is found in <ddue:codeInline>&lt;aeroData&gt;</ddue:codeInline> (see <ddue:codeInline>aeroCaseAeroDataType</ddue:codeInline>).
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -4097,83 +4105,59 @@ cpacs@dlr.de
         <xsd:sequence>
             <xsd:element name="environment" type="environmentType">
                 <xsd:annotation>
-                    <xsd:documentation>Atmospheric conditions of the load case</xsd:documentation>
+                    <xsd:documentation>Atmospheric conditions</xsd:documentation>
                 </xsd:annotation>
             </xsd:element>
             <xsd:element name="altitude" type="doubleBaseType">
                 <xsd:annotation>
-                    <xsd:documentation>
-                        Altitude
-                    </xsd:documentation>
+                    <xsd:documentation>Altitude above sea level [m]</xsd:documentation>
                 </xsd:annotation>
             </xsd:element>
             <xsd:element name="machNumber" type="doubleBaseType">
                 <xsd:annotation>
-                    <xsd:documentation>
-                        Mach number
-                    </xsd:documentation>
+                    <xsd:documentation>Mach number [-]</xsd:documentation>
                 </xsd:annotation>
             </xsd:element>
             <xsd:element name="angleOfSideslip" type="doubleBaseType">
                 <xsd:annotation>
-                    <xsd:documentation>
-                        Angle of sideslip [deg]
-                    </xsd:documentation>
+                    <xsd:documentation>Sideslip angle, positive for a free stream from the right [deg]</xsd:documentation>
                 </xsd:annotation>
             </xsd:element>
             <xsd:choice>
                 <xsd:element name="angleOfAttack" type="doubleBaseType">
                     <xsd:annotation>
-                        <xsd:documentation>
-                            Angle of attack [deg]
-                        </xsd:documentation>
+                        <xsd:documentation>Angle of attack, positive for a free stream from below [deg]</xsd:documentation>
                     </xsd:annotation>
                 </xsd:element>
                 <xsd:element name="targetCl" type="doubleBaseType">
                     <xsd:annotation>
-                        <xsd:documentation>
-                            Target lift coefficient
-                        </xsd:documentation>
+                        <xsd:documentation>Lift coefficient of the aircraft to be reached [-]</xsd:documentation>
                     </xsd:annotation>
                 </xsd:element>
             </xsd:choice>
             <xsd:element name="pStar" minOccurs="0" type="doubleBaseType">
                 <xsd:annotation>
-                    <xsd:documentation>
-                        Normalized roll rate [rad/sec]. It is specified around the global x-axis
-                        with the aircraft model's global reference point as origin and
-                        nondimensionalized by: pStar = p * reference length / flow speed.
-                    </xsd:documentation>
+                    <xsd:documentation>Normalized roll rate. It is the roll rate p about the x-axis of the CPACS coordinate system, through the reference point of the model: pStar = p * reference length / flow speed, with p in rad/s. [-]</xsd:documentation>
                 </xsd:annotation>
             </xsd:element>
             <xsd:element name="qStar" minOccurs="0" type="doubleBaseType">
                 <xsd:annotation>
-                    <xsd:documentation>
-                        Normalized pitch rate [rad/sec]. It is specified around the global y-axis
-                        with the aircraft model's global reference point as origin and
-                        nondimensionalized by: qStar = q * reference length / flow speed.
-                    </xsd:documentation>
+                    <xsd:documentation>Normalized pitch rate. It is the pitch rate q about the y-axis of the CPACS coordinate system, through the reference point of the model: qStar = q * reference length / flow speed, with q in rad/s. [-]</xsd:documentation>
                 </xsd:annotation>
             </xsd:element>
             <xsd:element name="rStar" minOccurs="0" type="doubleBaseType">
                 <xsd:annotation>
-                    <xsd:documentation>
-                        Normalized yaw rate [rad/sec]. It is specified around the global z-axis
-                        with the aircraft model's global reference point as origin and
-                        nondimensionalized by: rStar = r * reference length / flow speed.
-                    </xsd:documentation>
+                    <xsd:documentation>Normalized yaw rate. It is the yaw rate r about the z-axis of the CPACS coordinate system, through the reference point of the model: rStar = r * reference length / flow speed, with r in rad/s. [-]</xsd:documentation>
                 </xsd:annotation>
             </xsd:element>
             <xsd:element name="configuration" minOccurs="0" type="configurationType">
                 <xsd:annotation>
-                    <xsd:documentation>Configuration settings, e.g. deflections of movable devices</xsd:documentation>
+                    <xsd:documentation>Configuration of the aircraft, e.g. deflections of the control surfaces</xsd:documentation>
                 </xsd:annotation>
             </xsd:element>
             <xsd:element name="weightAndBalanceUID" minOccurs="0" type="stringUIDBaseType">
                 <xsd:annotation>
-                    <xsd:documentation>
-                        Reference to a weight and balance description
-                    </xsd:documentation>
+                    <xsd:documentation>UID of the mass description of the aircraft</xsd:documentation>
                 </xsd:annotation>
             </xsd:element>
         </xsd:sequence>
@@ -4187,9 +4171,11 @@ cpacs@dlr.de
                         <ddue:para>Aerodynamic load cases</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Combines a set of aerodynamic load cases
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Aerodynamic load cases, each with the aerodynamic coefficients of one flight state.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -4212,12 +4198,85 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic load case</ddue:para>
+                        <ddue:para>Aerodynamic loads in one flight state</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Specification of an aerodynamic load case
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                An aerodynamic load case describes the air loads on the aircraft in a single flight state, usually that of a trimmed aircraft.
+                                <ddue:codeInline>&lt;specification&gt;</ddue:codeInline> describes the flight state, <ddue:codeInline>&lt;aeroData&gt;</ddue:codeInline> the resulting coefficients of the complete aircraft and their breakdown.
+                                A flight load case references the aerodynamic load case by its UID and derives its aerodynamic forces and moments from it (see <ddue:codeInline>loadCaseType</ddue:codeInline>).
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Coefficients of the aircraft and their breakdown</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The loads are given as dimensionless coefficients.
+                                <ddue:codeInline>&lt;vehicle&gt;</ddue:codeInline> contains the coefficients of the complete aircraft and, in <ddue:codeInline>&lt;coefficientsBreakdown&gt;</ddue:codeInline>, their distribution over wings, segments, strips and chordwise parts (see <ddue:codeInline>coefficientsBreakdownType</ddue:codeInline>).
+                                <ddue:codeInline>&lt;components&gt;</ddue:codeInline> gives the coefficients of individual components in addition, e.g. for the hinge moment of a control surface.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Example</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The excerpt shows a pull-up at sea level and Mach 0.45.
+                                The aircraft of 38 t and a reference area of 85.03 m² needs a lift coefficient of 0.7654 for a load factor of 2.5.
+                                The angle of attack and the deflection of the elevator are trimmed: the elevator moves up, and the moments about the center of gravity are balanced.
+                                The pitching moment coefficient is not zero, because it refers to the reference point of the model and not to the center of gravity.
+                                <ddue:codeInline>&lt;qStar&gt;</ddue:codeInline> is the pitch rate that belongs to the curved flight path.
+                            </ddue:para>
+                            <ddue:code language="XML" title="Aerodynamic load case of a pull-up">
+                                <![CDATA[
+<aeroCase uID="aeroCase_pullUp">
+    <name>Pull-up, 2.5 g</name>
+    <specification>
+        <environment>
+            <atmosphericModel>ISA</atmosphericModel>
+        </environment>
+        <altitude>0</altitude>
+        <machNumber>0.45</machNumber>
+        <angleOfSideslip>0</angleOfSideslip>
+        <angleOfAttack>8.5273</angleOfAttack>
+        <qStar>0.002187</qStar>
+        <configuration>
+            <configurationDefinitionUID>clean</configurationDefinitionUID>
+            <controlElements>
+                <controlElement>
+                    <controlDeviceUID>Elevator</controlDeviceUID>
+                    <controlParameter>-0.35614</controlParameter>
+                </controlElement>
+            </controlElements>
+        </configuration>
+        <weightAndBalanceUID>massCase_MTOM</weightAndBalanceUID>
+    </specification>
+    <aeroData>
+        <angleOfAttack>8.5273</angleOfAttack>
+        <angleOfSideslip>0</angleOfSideslip>
+        <vehicle>
+            <coefficients>
+                <cd>0.0395335</cd>
+                <cs>0</cs>
+                <cl>0.765435</cl>
+                <cmd>0</cmd>
+                <cms>-0.186494</cms>
+                <cml>0</cml>
+                <dragContributions>
+                    <cdViscous>0.018</cdViscous>
+                    <cdInduced>0.0215335</cdInduced>
+                </dragContributions>
+            </coefficients>
+            <coefficientsBreakdown>
+                ...
+            </coefficientsBreakdown>
+        </vehicle>
+        <components>
+            ...
+        </components>
+    </aeroData>
+</aeroCase>
+                                ]]>
+                            </ddue:code>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -4241,12 +4300,12 @@ cpacs@dlr.de
                     </xsd:element>
                     <xsd:element name="specification" type="aeroCaseSpecificationType">
                         <xsd:annotation>
-                            <xsd:documentation>Flight condition the aerodynamic loads are given for</xsd:documentation>
+                            <xsd:documentation>Flight state</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="aeroData" minOccurs="0" type="aeroCaseAeroDataType">
                         <xsd:annotation>
-                            <xsd:documentation>Resulting aerodynamic loads</xsd:documentation>
+                            <xsd:documentation>Resulting aerodynamic coefficients</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -4264,12 +4323,48 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic loads of components</ddue:para>
+                        <ddue:para>Aerodynamic coefficients of individual components</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Specification of the aerodynamic loads of components
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Coefficients of components whose loads are needed separately, e.g. those of a control surface, from which its hinge moment is determined.
+                                They are given in addition to the breakdown and are already contained in the coefficients of the aircraft, so they must not be added to them.
+                            </ddue:para>
+                            <ddue:para>
+                                The excerpt shows the coefficients of an elevator, separately for both sides.
+                                They refer to the reference values of the model.
+                                The mirrored side has the same drag, lift and pitching moment; side force, rolling and yawing moment change their sign.
+                            </ddue:para>
+                            <ddue:code language="XML" title="Coefficients of an elevator on the defined and the mirrored side">
+                                <![CDATA[
+<components>
+    <component>
+        <componentUID symmetry="def">Elevator</componentUID>
+        <coefficients>
+            <cd>-0.000697156</cd>
+            <cs>-0.000247951</cs>
+            <cl>-0.0120083</cl>
+            <cmd>-0.00708979</cmd>
+            <cms>0.0465262</cms>
+            <cml>-0.000547411</cml>
+        </coefficients>
+    </component>
+    <component>
+        <componentUID symmetry="symm">Elevator</componentUID>
+        <coefficients>
+            <cd>-0.000697156</cd>
+            <cs>0.000247951</cs>
+            <cl>-0.0120083</cl>
+            <cmd>0.00708979</cmd>
+            <cms>0.0465262</cms>
+            <cml>0.000547411</cml>
+        </coefficients>
+    </component>
+</components>
+                                ]]>
+                            </ddue:code>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -4279,7 +4374,7 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="component" maxOccurs="unbounded" type="aeroDataComponentType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic loads of a single component</xsd:documentation>
+                            <xsd:documentation>Coefficients of a component</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:sequence>
@@ -4292,12 +4387,14 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic data of components</ddue:para>
+                        <ddue:para>Aerodynamic coefficients of a component</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Aerodynamic data of individual components of the aircraft (e.g. control surface loads and hinge moments)
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                The coefficients refer to the reference values of the model (see <ddue:codeInline>aeroCaseCoefficientsType</ddue:codeInline>).
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -4307,14 +4404,12 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="componentUID" type="stringUIDBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Reference to a component UID
-                            </xsd:documentation>
+                            <xsd:documentation>UID of the component, e.g. a control surface</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="coefficients" type="aeroCaseCoefficientsType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic coefficients of the component</xsd:documentation>
+                            <xsd:documentation>Aerodynamic coefficients</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -4327,12 +4422,14 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic loads of the vehicle</ddue:para>
+                        <ddue:para>Aerodynamic coefficients of the complete aircraft</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Description of the aerodynamic loads of the vehicle
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                The coefficients of the aircraft and their breakdown into the contributions of its components.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -4342,12 +4439,12 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="coefficients" type="aeroCaseCoefficientsType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic coefficients of the vehicle</xsd:documentation>
+                            <xsd:documentation>Aerodynamic coefficients</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="coefficientsBreakdown" minOccurs="0" type="coefficientsBreakdownType">
                         <xsd:annotation>
-                            <xsd:documentation>Breakdown of the aerodynamic coefficients into contributions</xsd:documentation>
+                            <xsd:documentation>Breakdown of the coefficients into contributions</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -8607,12 +8704,14 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic contributions of a chrordwise part within a wing segment strip</ddue:para>
+                        <ddue:para>Contributions of the chordwise parts of a strip</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Contains a list of chordwise parts within a wing segment strip for which aerodynamic coefficients are specified
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Parts of a strip in the order of increasing xsi, from the leading to the trailing edge.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -8622,7 +8721,7 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="part" maxOccurs="unbounded" type="chordwisePartType">
                         <xsd:annotation>
-                            <xsd:documentation>Chordwise part</xsd:documentation>
+                            <xsd:documentation>Contribution of a chordwise part</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:sequence>
@@ -8635,23 +8734,75 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic contributions of a chordwise part within a within a wing segment strip</ddue:para>
+                        <ddue:para>Contribution of a chordwise part of a strip</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
                         <ddue:content>
                             <ddue:para>
-                                Describes the contributions of a specific par within a wing segment to the total aerodynamic coefficients of a wing segment strip
+                                A chordwise part is the area of a strip between two borders in chordwise direction.
+                                It is used where the chordwise distribution of the air loads matters, e.g. to separate the loads of a control surface from those of the wing in front of it.
                             </ddue:para>
                             <ddue:para>
-                                A chordwise part describes the contributions of a specific chordwise part within a wing <ddue:codeInline>&lt;strip&gt;</ddue:codeInline> to the total aerodynamic coefficients of this <ddue:codeInline>&lt;strip&gt;</ddue:codeInline>.
-                                It extends spatially between the two <ddue:codeInline>&lt;eta&gt;</ddue:codeInline> positions of the parent <ddue:codeInline>&lt;strip&gt;</ddue:codeInline> (see <ddue:codeInline>&lt;strip&gt;</ddue:codeInline> documentation)
-                                and four <ddue:codeInline>&lt;xsi&gt;</ddue:codeInline> positions in the segment coordinate system.
-                                As with the parent stips, only the trailing border (<ddue:codeInline>..ToSegmentXsi</ddue:codeInline>) of a chordwise part is defined,
-                                while the leading border always equals the trailing border of the preceding chordwise part (or 0 for the first part).
-                                To account for oblique trailing borders (e.g., to match the aileron on a tapered wing) two different <ddue:codeInline>..ToSegmentXsi</ddue:codeInline> positions can be defined,
-                                one at the inner border (<ddue:codeInline>&lt;innerBorderToSegmentXsi&gt;</ddue:codeInline>) and one at the outer border (<ddue:codeInline>&lt;outerBorderToSegmentXsi&gt;</ddue:codeInline>) of the parent strip.
-                                The <ddue:codeInline>&lt;innerBorderToSegmentXsi&gt;</ddue:codeInline> and <ddue:codeInline>&lt;outerBorderToSegmentXsi&gt;</ddue:codeInline> of the last chordwise part must be equal to 1.
+                                Only the rear border is given; the front border is the rear border of the previous part, or the leading edge for the first part.
+                                The border has one value at the inner and one at the outer border of the strip, so that it can follow the hinge line of a control surface on a tapered wing.
+                                For the last part, both values are 1.
                             </ddue:para>
+                            <ddue:para>
+                                The coefficients refer to the values in <ddue:codeInline>&lt;reference&gt;</ddue:codeInline> and are converted to forces and moments like those of a strip (see <ddue:codeInline>coefficientsBreakdownStripType</ddue:codeInline>).
+                            </ddue:para>
+                            <ddue:para>
+                                The excerpt shows the last two parts of a strip of a tailplane.
+                                Their common border at 70 % of the chord is the hinge line of the elevator, so that the last part contains the loads of the elevator.
+                            </ddue:para>
+                            <ddue:code language="XML" title="Chordwise parts of a tailplane strip, divided at the hinge line of the elevator">
+                                <![CDATA[
+<chordwiseParts>
+    ...
+    <part>
+        <innerBorderToSegmentXsi>0.7</innerBorderToSegmentXsi>
+        <outerBorderToSegmentXsi>0.7</outerBorderToSegmentXsi>
+        <coefficients>
+            <cd>-0.0149798</cd>
+            <cs>-0.000543688</cs>
+            <cl>-0.112505</cl>
+            <cmd>0.00192064</cmd>
+            <cms>0.0339975</cms>
+            <cml>-0.000427092</cml>
+        </coefficients>
+        <reference>
+            <area>0.784875</area>
+            <length>0.6825</length>
+            <geometryPoint>
+                <x>25.0031</x>
+                <y>1.725</y>
+                <z>0.75</z>
+            </geometryPoint>
+        </reference>
+    </part>
+    <part>
+        <innerBorderToSegmentXsi>1</innerBorderToSegmentXsi>
+        <outerBorderToSegmentXsi>1</outerBorderToSegmentXsi>
+        <coefficients>
+            <cd>-0.0242163</cd>
+            <cs>-0.0085742</cs>
+            <cl>-0.416076</cl>
+            <cmd>0.0088922</cmd>
+            <cms>-0.000934196</cms>
+            <cml>-0.000884753</cml>
+        </coefficients>
+        <reference>
+            <area>0.67275</area>
+            <length>0.585</length>
+            <geometryPoint>
+                <x>25.6612</x>
+                <y>1.725</y>
+                <z>0.75</z>
+            </geometryPoint>
+        </reference>
+    </part>
+</chordwiseParts>
+                                ]]>
+                            </ddue:code>
                         </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
@@ -8662,26 +8813,22 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="innerBorderToSegmentXsi" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                               Chordwise coordinate xsi in the segment coordinate system to define the end position of the chordwisePart at the inner eta border
-                            </xsd:documentation>
+                            <xsd:documentation>Rear border of the part at the inner border of the strip, as xsi of the segment [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="outerBorderToSegmentXsi" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                               Chordwise coordinate xsi in the segment coordinate system to define the end position of the chordwisePart at the outer eta border
-                            </xsd:documentation>
+                            <xsd:documentation>Rear border of the part at the outer border of the strip, as xsi of the segment [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="coefficients" type="aeroCaseCoefficientsType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic coefficients of the chordwise part</xsd:documentation>
+                            <xsd:documentation>Aerodynamic coefficients</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="reference" type="coefficientReferenceType">
                         <xsd:annotation>
-                            <xsd:documentation>Reference values the coefficients are related to</xsd:documentation>
+                            <xsd:documentation>Reference values of the coefficients</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -8847,12 +8994,18 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Reference values for aerodynamic coefficients</ddue:para>
+                        <ddue:para>Reference values of a strip or a chordwise part</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Specification of reference values for aerodynamic coefficients.
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                The coefficients of a strip or a chordwise part refer to these values instead of the reference values of the model.
+                                The moments refer to <ddue:codeInline>&lt;geometryPoint&gt;</ddue:codeInline>, usually a point at a quarter of the local chord.
+                            </ddue:para>
+                            <ddue:para>
+                                If the coefficients were computed for the deformed wing, <ddue:codeInline>&lt;deformationTranslation&gt;</ddue:codeInline> and <ddue:codeInline>&lt;deformationRotation&gt;</ddue:codeInline> give the displacement and the rotation of this point.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -8862,37 +9015,27 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="area" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Reference area
-                            </xsd:documentation>
+                            <xsd:documentation>Reference area [m^2]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="length" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Reference length
-                            </xsd:documentation>
+                            <xsd:documentation>Reference length, usually the local chord [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="geometryPoint" type="pointXYZType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Reference point
-                            </xsd:documentation>
+                            <xsd:documentation>Moment reference point of the undeformed geometry in the CPACS coordinate system [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="deformationTranslation" minOccurs="0" type="pointXYZType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Reference translation
-                            </xsd:documentation>
+                            <xsd:documentation>Displacement of the reference point due to the deformation [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="deformationRotation" minOccurs="0" type="pointXYZType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Reference rotation
-                            </xsd:documentation>
+                            <xsd:documentation>Rotation at the reference point due to the deformation [deg]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:sequence>
@@ -8905,12 +9048,14 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic contributions of the components</ddue:para>
+                        <ddue:para>Contributions of components</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Contains a list of components for which aerodynamic coefficients are specified
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Contributions of components to the coefficients of the aircraft, e.g. of the fuselage or the nacelles.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -8920,7 +9065,7 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="component" maxOccurs="unbounded" type="coefficientsBreakdownComponentType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic contributions of a single component</xsd:documentation>
+                            <xsd:documentation>Contribution of a component</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:sequence>
@@ -8933,12 +9078,14 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic contributions of a component</ddue:para>
+                        <ddue:para>Contribution of a component</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Describes the contributions of a specific component to the total aerodynamic coefficients
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                The coefficients refer to the reference values of the model (see <ddue:codeInline>coefficientsBreakdownType</ddue:codeInline>).
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -8948,14 +9095,12 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="componentUID" type="stringUIDBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Reference to a component
-                            </xsd:documentation>
+                            <xsd:documentation>UID of the component</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="coefficients" type="aeroCaseCoefficientsType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic coefficients of the component</xsd:documentation>
+                            <xsd:documentation>Aerodynamic coefficients</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -8968,17 +9113,13 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic contributions of a wing segment</ddue:para>
+                        <ddue:para>Contribution of a wing segment</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
                         <ddue:content>
                             <ddue:para>
-                                Describes the contributions of a specific wing segment to the total aerodynamic coefficients of a wing
-                            </ddue:para>
-                            <ddue:para>
-                                It is obligatory to reference a segment via its <ddue:codeInline>@uID</ddue:codeInline> and to provide its <ddue:codeInline>&lt;coefficients&gt;</ddue:codeInline>.
-                                The breakdown of the coefficients comprises the <ddue:codeInline>&lt;strips&gt;</ddue:codeInline> and <ddue:codeInline>&lt;remainingContributions&gt;</ddue:codeInline>.
-                                The latter must only be specified if <ddue:codeInline>&lt;strips&gt;</ddue:codeInline> is given.
+                                Coefficients of a segment and, optionally, their breakdown into the contributions of its strips.
+                                The coefficients refer to the reference values of the model, not to those of the segment (see <ddue:codeInline>coefficientsBreakdownType</ddue:codeInline>).
                             </ddue:para>
                         </ddue:content>
                     </ddue:remarks>
@@ -8990,20 +9131,18 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="segmentUID" type="stringUIDBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Reference to a wing segment UID
-                            </xsd:documentation>
+                            <xsd:documentation>UID of the segment. For a symmetric wing, the symmetry attribute tells which side is meant.</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="coefficients" type="aeroCaseCoefficientsType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic coefficients of the wing segment</xsd:documentation>
+                            <xsd:documentation>Aerodynamic coefficients</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:sequence minOccurs="0">
                         <xsd:element name="strips" type="coefficientsBreakdownStripsType">
                             <xsd:annotation>
-                                <xsd:documentation>Aerodynamic contributions of the strips within the wing segment</xsd:documentation>
+                                <xsd:documentation>Contributions of the strips</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                         <xsd:element name="remainingContributions" minOccurs="0" type="remainingContributionsType">
@@ -9022,12 +9161,14 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic contributions of strips within a wing segment</ddue:para>
+                        <ddue:para>Contributions of the strips of a wing segment</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Contains a list of strips within a wing segment for which aerodynamic coefficients are specified
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Strips in the order of increasing eta, which together cover the segment.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -9037,7 +9178,7 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="strip" maxOccurs="unbounded" type="coefficientsBreakdownStripType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic contributions of a single strip</xsd:documentation>
+                            <xsd:documentation>Contribution of a strip</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:sequence>
@@ -9050,28 +9191,82 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic contributions of a strip within a wing segment</ddue:para>
+                        <ddue:para>Contribution of a strip of a wing segment</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
                         <ddue:content>
                             <ddue:para>
-                                Describes the contributions of a specific strip within a wing segment to the total aerodynamic coefficients of a wing segment
+                                A strip is the part of a segment between two values of eta.
+                                The strips give the distribution of the air loads along the span, from which the loads on the structure of the wing are determined.
+                                Optionally, a strip is divided further into chordwise parts (see <ddue:codeInline>chordwisePartType</ddue:codeInline>).
                             </ddue:para>
                             <ddue:para>
-                                The strip extends spatially between two <ddue:codeInline>&lt;eta&gt;</ddue:codeInline> coordinates (i.e., <ddue:legacyBold>from</ddue:legacyBold> an inner border <ddue:legacyBold>to</ddue:legacyBold> an outer border).
-                                In order to avoid redundancy, the inner border (denoted as <ddue:legacyBold>from</ddue:legacyBold>) is always identical to the outer border of the previous strip (denoted by <ddue:legacyBold>to</ddue:legacyBold>).
-                                Accordingly, only the <ddue:legacyBold>to</ddue:legacyBold>-border can be specified explicitly,
-                                while the <ddue:legacyBold>from</ddue:legacyBold>-border equals implicitly either to 0 (for the first strip) or the <ddue:codeInline>&lt;toSegmentEta&gt;</ddue:codeInline> value of the previous element.
-                                The <ddue:codeInline>&lt;toSegmentEta&gt;</ddue:codeInline> of the last <ddue:codeInline>&lt;strip&gt;</ddue:codeInline> must be equal to 1!
+                                <ddue:legacyBold>Position</ddue:legacyBold>
                             </ddue:para>
                             <ddue:para>
-                                It is obligatory to provide the <ddue:codeInline>&lt;coefficients&gt;</ddue:codeInline> of the <ddue:codeInline>&lt;strip&gt;</ddue:codeInline>.
-                                The breakdown comprises the <ddue:codeInline>&lt;chordwiseParts&gt;</ddue:codeInline> and <ddue:codeInline>&lt;remainingContributions&gt;</ddue:codeInline>.
-                                The latter must only be specified if the breakdown into <ddue:codeInline>&lt;chordwiseParts&gt;</ddue:codeInline> is given.
-                                This breakdown is optional.
-                                If it is specified, but the sum of all chordwiseParts does not match the strip coefficients, one or more <ddue:codeInline>&lt;remainingContributions&gt;</ddue:codeInline> may be applied to
-                                ensure consistency (sum of all <ddue:codeInline>&lt;chordwiseParts&gt;</ddue:codeInline> + sum of all <ddue:codeInline>&lt;remainingContributions&gt;</ddue:codeInline> must be equal to total strip coefficients).
+                                <ddue:codeInline>&lt;toSegmentEta&gt;</ddue:codeInline> is the outer border of the strip in the segment coordinates (see <ddue:codeInline>wingSegmentType</ddue:codeInline>).
+                                The inner border is the outer border of the previous strip, or eta = 0 for the first strip.
+                                The last strip ends at eta = 1.
+                                On the mirrored side, eta runs from the inner to the outer element of the segment as well, because the mirrored segment is the mirror image of the defined one.
                             </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>From the coefficients to forces and moments</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The coefficients refer to the values in <ddue:codeInline>&lt;reference&gt;</ddue:codeInline>: the area S<ddue:subscript>i</ddue:subscript>, the length l<ddue:subscript>i</ddue:subscript> and the point P<ddue:subscript>i</ddue:subscript>.
+                                With the dynamic pressure of the free stream and the aerodynamic axes for the angles in <ddue:codeInline>&lt;aeroData&gt;</ddue:codeInline>, the force on the strip and the moment about P<ddue:subscript>i</ddue:subscript> are
+                            </ddue:para>
+                            <ddue:mediaLink>
+                                <ddue:image xlink:href="eq_stripLoads"/>
+                            </ddue:mediaLink>
+                            <ddue:para>
+                                The axes and the dynamic pressure are defined in section 4.2 of <ddue:codeInline>cpacsType</ddue:codeInline> and in <ddue:codeInline>aeroPerformanceMapType</ddue:codeInline>.
+                                For the loads at another point P, e.g. a load application point, the force stays the same and the moment changes:
+                            </ddue:para>
+                            <ddue:mediaLink>
+                                <ddue:image xlink:href="eq_momentTransfer"/>
+                            </ddue:mediaLink>
+                            <ddue:mediaLink>
+                                <ddue:image xlink:href="aeroCaseStripLoads"/>
+                            </ddue:mediaLink>
+                            <ddue:para>
+                                The figure shows a strip in the side view.
+                                In figure (a), the loads act at P<ddue:subscript>i</ddue:subscript>, which lies at a quarter of the chord; lift and drag follow the free stream, and the moment turns the nose down.
+                                In figure (b), the same loads act at the load reference line behind it.
+                                The lift now acts ahead of the point, and the moment turns the nose up.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Example</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The excerpt shows the second strip of the outer segment in the pull-up of the example in <ddue:codeInline>aeroCaseType</ddue:codeInline>.
+                                At a dynamic pressure of 14363 N/m², the force on the strip is (−7.4, −1.6, 52.0) kN and the moment about the y-axis −7.9 kNm.
+                                The load reference line passes the strip at (14.543, 7.978, −0.168) m, where the moment about the y-axis is +19.9 kNm.
+                            </ddue:para>
+                            <ddue:code language="XML" title="Strip of a wing segment with its own reference values">
+                                <![CDATA[
+<strip>
+    <toSegmentEta>0.4</toSegmentEta>
+    <coefficients>
+        <cd>0.00652868</cd>
+        <cs>-0.0256928</cs>
+        <cl>0.823512</cl>
+        <cmd>-0.00613819</cmd>
+        <cms>-0.0442648</cms>
+        <cml>-0.014851</cml>
+    </coefficients>
+    <reference>
+        <area>4.44408</area>
+        <length>2.79988</length>
+        <geometryPoint>
+            <x>14.0193</x>
+            <y>7.97817</y>
+            <z>-0.24039</z>
+        </geometryPoint>
+    </reference>
+</strip>
+                                ]]>
+                            </ddue:code>
                         </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
@@ -9082,25 +9277,23 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="toSegmentEta" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Spanwise coordinate eta in the segment coordinate system to define the end of the strip
-                            </xsd:documentation>
+                            <xsd:documentation>Outer border of the strip, as eta of the segment. The last strip ends at 1. [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="coefficients" type="aeroCaseCoefficientsType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic coefficients of the strip</xsd:documentation>
+                            <xsd:documentation>Aerodynamic coefficients</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="reference" type="coefficientReferenceType">
                         <xsd:annotation>
-                            <xsd:documentation>Reference values the coefficients are related to</xsd:documentation>
+                            <xsd:documentation>Reference values of the coefficients</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:sequence minOccurs="0">
                         <xsd:element name="chordwiseParts" type="chordwisePartsType">
                             <xsd:annotation>
-                                <xsd:documentation>Aerodynamic contributions of the chordwise parts within the strip</xsd:documentation>
+                                <xsd:documentation>Contributions of the chordwise parts</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                         <xsd:element name="remainingContributions" minOccurs="0" type="remainingContributionsType">
@@ -9119,20 +9312,109 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic coefficients breakdown</ddue:para>
+                        <ddue:para>Breakdown of the aerodynamic coefficients</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
                         <ddue:content>
                             <ddue:para>
-                                Breakdown of the total aerodynamic coefficients into contributions from the various vehicle componenents.
-                                A detailed breakdown is only specified for the wing.
-                                Other components, such as the fuselage, are more generically referred to as <ddue:codeInline>&lt;otherComponents&gt;</ddue:codeInline>.
-                                Since the sum of the contributions within a breakdown must equal the total coefficients, the remaining contributions must be listed in <ddue:codeInline>&lt;remainingContributions&gt;</ddue:codeInline>.
+                                The breakdown tells which part of the aircraft contributes how much to its total coefficients.
+                                For wings it is refined in up to three further steps, down to the resolution needed for the loads on the structure; other components are given as a whole in <ddue:codeInline>&lt;otherComponents&gt;</ddue:codeInline>.
+                            </ddue:para>
+                            <ddue:mediaLink>
+                                <ddue:image xlink:href="aeroCaseBreakdown"/>
+                            </ddue:mediaLink>
+                            <ddue:para>
+                                The figure shows the levels of the breakdown for a wing.
+                                A wing consists of segments, a segment of strips in spanwise direction, and a strip of parts in chordwise direction.
+                                A coarser breakdown is possible: segments, strips and chordwise parts are optional.
                             </ddue:para>
                             <ddue:para>
-                                The <ddue:codeInline>&lt;remainingContributions&gt;</ddue:codeInline> cannot be defined alone.
-                                Either the definition of a <ddue:codeInline>&lt;wing&gt;</ddue:codeInline>, <ddue:codeInline>&lt;otherComponents&gt;</ddue:codeInline> or both together is valid and can be combined with <ddue:codeInline>&lt;remainingContributions&gt;</ddue:codeInline>.
+                                <ddue:legacyBold>Reference values and sums</ddue:legacyBold>
                             </ddue:para>
+                            <ddue:para>
+                                Down to the segments, all coefficients refer to the reference values of the model: the area S, the length l and the point P.
+                                They can therefore be added directly, e.g. the coefficients of the segments to those of the wing.
+                            </ddue:para>
+                            <ddue:para>
+                                Each strip and each chordwise part has its own reference values S<ddue:subscript>i</ddue:subscript>, l<ddue:subscript>i</ddue:subscript> and P<ddue:subscript>i</ddue:subscript>, so that its coefficients describe the local flow, as those of an airfoil do.
+                                They must not be added directly.
+                                They are first converted to forces and moments and the moments are moved to a common point (see <ddue:codeInline>coefficientsBreakdownStripType</ddue:codeInline>).
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Rules</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:list class="bullet">
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        The contributions of one level add up to the coefficients of the level above. What they do not cover is given in <ddue:codeInline>&lt;remainingContributions&gt;</ddue:codeInline>, e.g. the viscous drag if the breakdown comes from a potential flow method.
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        <ddue:codeInline>&lt;remainingContributions&gt;</ddue:codeInline> supplement a breakdown and are not given alone.
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        A UID without <ddue:codeInline>@symmetry</ddue:codeInline> stands for a symmetric component as a whole. To give the sides separately, each of them is listed with <ddue:codeInline>symmetry="def"</ddue:codeInline> or <ddue:codeInline>symmetry="symm"</ddue:codeInline> (see section 7.2 of <ddue:codeInline>cpacsType</ddue:codeInline>).
+                                    </ddue:para>
+                                </ddue:listItem>
+                            </ddue:list>
+                            <ddue:para>
+                                <ddue:legacyBold>Example</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The excerpt shows the breakdown for the pull-up of the example in <ddue:codeInline>aeroCaseType</ddue:codeInline>.
+                                The coefficients of the wing cover both sides, so that its side force, rolling and yawing moment are zero.
+                                The first segment on the defined side contributes a lift coefficient of 0.2094 to the 0.7767 of the wing.
+                            </ddue:para>
+                            <ddue:code language="XML" title="Breakdown of the coefficients into wings, segments and a remaining contribution">
+                                <![CDATA[
+<coefficientsBreakdown>
+    <wings>
+        <wing>
+            <wingUID>Wing</wingUID>
+            <coefficients>
+                <cd>0.022158</cd>
+                <cs>0</cs>
+                <cl>0.776674</cl>
+                <cmd>0</cmd>
+                <cms>-0.236489</cms>
+                <cml>0</cml>
+            </coefficients>
+            <segments>
+                <segment>
+                    <segmentUID symmetry="def">Wing_segment1</segmentUID>
+                    <coefficients>
+                        <cd>0.010113</cd>
+                        <cs>-0.0155235</cs>
+                        <cl>0.209409</cl>
+                        <cmd>0.157933</cmd>
+                        <cms>0.00019618</cms>
+                        <cml>-0.00853571</cml>
+                    </coefficients>
+                    <strips>
+                        ...
+                    </strips>
+                </segment>
+                ...
+            </segments>
+        </wing>
+        ...
+    </wings>
+    <remainingContributions>
+        <remainingContribution>
+            <name>Viscous drag</name>
+            <description>Estimated for the complete aircraft, not covered by the potential flow method</description>
+            <type>unspecified</type>
+            <coefficients>
+                <cd>0.018</cd>
+            </coefficients>
+        </remainingContribution>
+    </remainingContributions>
+</coefficientsBreakdown>
+                                ]]>
+                            </ddue:code>
                         </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
@@ -9144,12 +9426,12 @@ cpacs@dlr.de
                     <xsd:sequence>
                         <xsd:element name="wings" type="coefficientsBreakdownWingsType">
                             <xsd:annotation>
-                                <xsd:documentation>Aerodynamic contributions of the wings</xsd:documentation>
+                                <xsd:documentation>Contributions of the wings</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                         <xsd:element name="otherComponents" minOccurs="0" type="coefficientsBreakdownComponentsType">
                             <xsd:annotation>
-                                <xsd:documentation>Aerodynamic contributions of components other than the wings</xsd:documentation>
+                                <xsd:documentation>Contributions of components other than the wings</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                         <xsd:element name="remainingContributions" minOccurs="0" type="remainingContributionsType">
@@ -9161,7 +9443,7 @@ cpacs@dlr.de
                     <xsd:sequence>
                         <xsd:element name="otherComponents" type="coefficientsBreakdownComponentsType">
                             <xsd:annotation>
-                                <xsd:documentation>Aerodynamic contributions of the components</xsd:documentation>
+                                <xsd:documentation>Contributions of components other than the wings</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                         <xsd:element name="remainingContributions" minOccurs="0" type="remainingContributionsType">
@@ -9180,12 +9462,15 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic contributions of wing segments</ddue:para>
+                        <ddue:para>Contributions of the segments of a wing</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Contains a list of wing segments for which aerodynamic coefficients are specified
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Contributions of the segments to the coefficients of the wing.
+                                For a symmetric wing, the segments of both sides are listed.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -9195,7 +9480,7 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="segment" maxOccurs="unbounded" type="coefficientsBreakdownSegmentType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic contributions of a single wing segment</xsd:documentation>
+                            <xsd:documentation>Contribution of a segment</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:sequence>
@@ -9208,12 +9493,14 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic contributions of the wings</ddue:para>
+                        <ddue:para>Contributions of the wings</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Contains a list of wings for which aerodynamic coefficients are specified
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Contributions of the wings, including the tailplanes, to the coefficients of the aircraft.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -9223,7 +9510,7 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="wing" maxOccurs="unbounded" type="coefficientsBreakdownWingType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic contributions of a single wing</xsd:documentation>
+                            <xsd:documentation>Contribution of a wing</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:sequence>
@@ -9236,17 +9523,13 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Aerodynamic contributions of a wing</ddue:para>
+                        <ddue:para>Contribution of a wing</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
                         <ddue:content>
                             <ddue:para>
-                                Describes the contributions of a specific wing to the total aerodynamic coefficients of a vehicle
-                            </ddue:para>
-                            <ddue:para>
-                                It is obligatory to reference a wing via its <ddue:codeInline>@uID</ddue:codeInline> and to provide its <ddue:codeInline>&lt;coefficients&gt;</ddue:codeInline>.
-                                The breakdown of the coefficients comprises the <ddue:codeInline>&lt;segments&gt;</ddue:codeInline> and <ddue:codeInline>&lt;remainingContributions&gt;</ddue:codeInline>.
-                                The latter must only be specified if <ddue:codeInline>&lt;segments&gt;</ddue:codeInline> is given.
+                                Coefficients of a wing and, optionally, their breakdown into the contributions of its segments.
+                                The coefficients refer to the reference values of the model (see <ddue:codeInline>coefficientsBreakdownType</ddue:codeInline>).
                             </ddue:para>
                         </ddue:content>
                     </ddue:remarks>
@@ -9258,20 +9541,18 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="wingUID" type="stringUIDBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Reference to a wing UID
-                            </xsd:documentation>
+                            <xsd:documentation>UID of the wing</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="coefficients" type="aeroCaseCoefficientsType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic coefficients of the wing</xsd:documentation>
+                            <xsd:documentation>Aerodynamic coefficients</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:sequence minOccurs="0">
                         <xsd:element name="segments" type="coefficientsBreakdownWingSegmentsType">
                             <xsd:annotation>
-                                <xsd:documentation>Aerodynamic contributions of the segments of the wing</xsd:documentation>
+                                <xsd:documentation>Contributions of the segments</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                         <xsd:element name="remainingContributions" minOccurs="0" type="remainingContributionsType">
@@ -10397,6 +10678,13 @@ cpacs@dlr.de
                     <ddue:summary>
                         <ddue:para>Connectivities</ddue:para>
                     </ddue:summary>
+                    <ddue:remarks>
+                        <ddue:content>
+                            <ddue:para>
+                                Connections between load application points, which together form a beam model of the component.
+                            </ddue:para>
+                        </ddue:content>
+                    </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
         </xsd:annotation>
@@ -10418,8 +10706,16 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Connectivity</ddue:para>
+                        <ddue:para>Connection between two load application points</ddue:para>
                     </ddue:summary>
+                    <ddue:remarks>
+                        <ddue:content>
+                            <ddue:para>
+                                A connection represents the part of the component between two load application points as a beam.
+                                With its stiffness, the deformation of the component under the nodal loads can be computed.
+                            </ddue:para>
+                        </ddue:content>
+                    </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
         </xsd:annotation>
@@ -10428,22 +10724,22 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="loadAppPoint1ID" type="integerBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>ID of the first load application point of the connectivity</xsd:documentation>
+                            <xsd:documentation>ID of the first load application point, as given in pointIDs</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="loadAppPoint2ID" type="integerBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>ID of the second load application point of the connectivity</xsd:documentation>
+                            <xsd:documentation>ID of the second load application point, as given in pointIDs</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="rotation" minOccurs="0" type="pointXYZType">
                         <xsd:annotation>
-                            <xsd:documentation>Rotation of the connectivity with respect to the CPACS coordinate system</xsd:documentation>
+                            <xsd:documentation>Rotation of the connection relative to the CPACS coordinate system [deg]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="stiffness" minOccurs="0" type="stiffnessType">
                         <xsd:annotation>
-                            <xsd:documentation>Stiffness</xsd:documentation>
+                            <xsd:documentation>Stiffness of the connection</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -14580,13 +14876,17 @@ cpacs@dlr.de
                         <ddue:para>Cut load integration points</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>cutLoadIntegrationPoints are defined in a vector
-                            notation, due to the high amounts of data. Usually they well be
-                            defined in between the ribs. Each point must have an id.
-                            Optionally it is possible to rotate the orientation within a
-                            cutloadIntegrationPoint to obtain meaningful results. The
-                            orientation is optional and relative to the CPACS coordinate
-                            system</ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Points at which a component is thought to be cut in order to determine the internal loads, usually between two load application points.
+                                The points are given as vectors: the entries with the same index belong to one point, and their order is also the order of the values in the load sets.
+                            </ddue:para>
+                            <ddue:para>
+                                Cut loads are given along and about the axes of the CPACS coordinate system.
+                                Optionally, the axes at a point can be rotated relative to the CPACS coordinate system, e.g. to align them with the load reference line of a swept wing.
+                                Whether <ddue:codeInline>&lt;orientationX&gt;</ddue:codeInline>, <ddue:codeInline>&lt;orientationY&gt;</ddue:codeInline> and <ddue:codeInline>&lt;orientationZ&gt;</ddue:codeInline> are angles or the components of a direction is not specified yet.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -14596,37 +14896,37 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="pointIDs" type="posIntVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>IDs of the cut load integration points</xsd:documentation>
+                            <xsd:documentation>IDs of the points, unique within the vector</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="x" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Vector of x coordinates of the cut load integration points</xsd:documentation>
+                            <xsd:documentation>X coordinates in the CPACS coordinate system [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="y" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Vector of y coordinates of the cut load integration points</xsd:documentation>
+                            <xsd:documentation>Y coordinates in the CPACS coordinate system [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="z" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Vector of z coordinates of the cut load integration points</xsd:documentation>
+                            <xsd:documentation>Z coordinates in the CPACS coordinate system [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="orientationX" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Vector of x components of the point orientations</xsd:documentation>
+                            <xsd:documentation>X components of the orientations of the points relative to the CPACS coordinate system</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="orientationY" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Vector of y components of the point orientations</xsd:documentation>
+                            <xsd:documentation>Y components of the orientations of the points relative to the CPACS coordinate system</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="orientationZ" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Vector of z components of the point orientations</xsd:documentation>
+                            <xsd:documentation>Z components of the orientations of the points relative to the CPACS coordinate system</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -16641,51 +16941,37 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="cdPressure" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Drag contributions due to the displacement of the flow around a component. Zero for irrotational two-dimensional flows.
-                            </xsd:documentation>
+                            <xsd:documentation>Drag coefficient due to the displacement of the flow around a component. It is zero for irrotational two-dimensional flows. [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cdViscous" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Drag contributions due to shear forces on surfaces
-                            </xsd:documentation>
+                            <xsd:documentation>Drag coefficient due to shear forces on surfaces [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cdFriction" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Drag contributions due to friction
-                            </xsd:documentation>
+                            <xsd:documentation>Drag coefficient due to friction [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cdInduced" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Drag contributions due to energy loss through vortex structures caused by the pressure difference between the upper and lower sides of three-dimensional lifting surfaces
-                            </xsd:documentation>
+                            <xsd:documentation>Drag coefficient due to energy loss through vortex structures caused by the pressure difference between the upper and lower sides of three-dimensional lifting surfaces [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cdInterference" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Drag contributions due to mixing of streamlines between airframe components (e.g., interaction between wing and fuselage or pylon and wing)
-                            </xsd:documentation>
+                            <xsd:documentation>Drag coefficient due to mixing of streamlines between airframe components (e.g., interaction between wing and fuselage or pylon and wing) [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cdWave" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Drag contributions due to energy dissipation in shock waves
-                            </xsd:documentation>
+                            <xsd:documentation>Drag coefficient due to energy dissipation in shock waves [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cdTrim" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Drag contributions due to trimmed aircraft configuration
-                            </xsd:documentation>
+                            <xsd:documentation>Drag coefficient due to the trimmed aircraft configuration [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -19307,6 +19593,13 @@ cpacs@dlr.de
                     <ddue:summary>
                         <ddue:para>Flight load cases</ddue:para>
                     </ddue:summary>
+                    <ddue:remarks>
+                        <ddue:content>
+                            <ddue:para>
+                                Load cases in flight, e.g. maneuvers and gusts, with their conditions and the resulting loads.
+                            </ddue:para>
+                        </ddue:content>
+                    </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
         </xsd:annotation>
@@ -19331,7 +19624,12 @@ cpacs@dlr.de
                         <ddue:para>Load conditions</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>Inertia load conditions acting on the aircraft</ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Accelerations, rotational rates and gusts that act on the aircraft, and the safety factor.
+                                The relation between the loads and the safety factor is described in <ddue:codeInline>loadCaseType</ddue:codeInline>.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -19348,57 +19646,56 @@ cpacs@dlr.de
                     </xsd:element>
                     <xsd:element name="safetyFactor" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Safety factor</xsd:documentation>
+                            <xsd:documentation>Factor between limit and ultimate loads, usually 1.5 [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="accelerations" minOccurs="0" type="loadCaseAccelerationsType">
                         <xsd:annotation>
-                            <xsd:documentation>Accelerations acting in the load case</xsd:documentation>
+                            <xsd:documentation>Load factors and rotational accelerations</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="rotationRates" minOccurs="0" type="pointXYZType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Rotational rates around centre of gravity
-                            </xsd:documentation>
+                            <xsd:documentation>Rotational rates about the axes of the CPACS coordinate system, through the center of gravity [deg/s]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="sizingType" minOccurs="0">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Enumeration flag stating the typ of the load
-                                case (i.e. limit or ultimate loads)
-                            </xsd:documentation>
+                            <xsd:documentation>Load level of the load case</xsd:documentation>
                         </xsd:annotation>
                         <xsd:simpleType>
                             <xsd:restriction base="xsd:string">
-                                <xsd:enumeration value="limitLoad"/>
-                                <xsd:enumeration value="ultimateLoad"/>
+                                <xsd:enumeration value="limitLoad">
+                                    <xsd:annotation>
+                                        <xsd:documentation>Limit load, i.e. the largest load expected in service. The loads do not contain the safety factor.</xsd:documentation>
+                                    </xsd:annotation>
+                                </xsd:enumeration>
+                                <xsd:enumeration value="ultimateLoad">
+                                    <xsd:annotation>
+                                        <xsd:documentation>Ultimate load, i.e. the limit load multiplied by the safety factor</xsd:documentation>
+                                    </xsd:annotation>
+                                </xsd:enumeration>
                             </xsd:restriction>
                         </xsd:simpleType>
                     </xsd:element>
                     <xsd:element name="angleOfSideslip" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Angle of sideslip [deg]
-                            </xsd:documentation>
+                            <xsd:documentation>Sideslip angle, positive for a free stream from the right [deg]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="angleOfAttack" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Angle of attack [deg]
-                            </xsd:documentation>
+                            <xsd:documentation>Angle of attack, positive for a free stream from below [deg]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="gust" minOccurs="0" type="loadCaseGustType">
                         <xsd:annotation>
-                            <xsd:documentation>Gust the load case is based on</xsd:documentation>
+                            <xsd:documentation>Gust</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="designSpeed" minOccurs="0" type="speedDesignatorsType">
                         <xsd:annotation>
-                            <xsd:documentation>Design speed the load case refers to</xsd:documentation>
+                            <xsd:documentation>Design speed</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -19411,11 +19708,17 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Flight loads</ddue:para>
+                        <ddue:para>Forces and moments of a load case</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>Loads resulting from the load case analysis
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                The loads of a load case are given in two equivalent forms.
+                                Nodal loads (<ddue:codeInline>&lt;nodalLoadSets&gt;</ddue:codeInline>) act on the structure from outside and are applied e.g. to a finite element model.
+                                Cut loads (<ddue:codeInline>&lt;cutLoadSets&gt;</ddue:codeInline>) are the internal loads between two points, e.g. the shear force and the bending moment of a wing.
+                                Both are defined in <ddue:codeInline>loadSetType</ddue:codeInline>.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -19425,12 +19728,12 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="nodalLoadSets" minOccurs="0" type="loadSetsType">
                         <xsd:annotation>
-                            <xsd:documentation>Load sets</xsd:documentation>
+                            <xsd:documentation>Load sets with the loads at the load application points</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cutLoadSets" minOccurs="0" type="loadSetsType">
                         <xsd:annotation>
-                            <xsd:documentation>Load sets given as cut loads</xsd:documentation>
+                            <xsd:documentation>Load sets with the loads at the cut load integration points</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -24006,8 +24309,16 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Ground load Cases</ddue:para>
+                        <ddue:para>Ground load cases</ddue:para>
                     </ddue:summary>
+                    <ddue:remarks>
+                        <ddue:content>
+                            <ddue:para>
+                                Load cases on the ground, e.g. landing, taxiing and braking.
+                                They are described in the same way as flight load cases.
+                            </ddue:para>
+                        </ddue:content>
+                    </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
         </xsd:annotation>
@@ -26893,8 +27204,109 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Load analysis</ddue:para>
+                        <ddue:para>Load cases and the load envelopes derived from them</ddue:para>
                     </ddue:summary>
+                    <ddue:remarks>
+                        <ddue:content>
+                            <ddue:para>
+                                The load analysis holds the loads that the structure of an aircraft is sized for, and the way they were obtained.
+                                It connects aerodynamics, mass and structure: each of them is described elsewhere in the dataset, and the load cases bring them together through UID references.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>From the aerodynamic coefficients to the sizing loads</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The loads are built up from aerodynamic coefficients, the mass of the aircraft and a set of points on the structure:
+                            </ddue:para>
+                            <ddue:mediaLink>
+                                <ddue:image xlink:href="loadProcess"/>
+                            </ddue:mediaLink>
+                            <ddue:para>
+                                The figure shows the elements involved, with the data flowing along the arrows; each arrow is labeled with the element that holds the reference.
+                                The elements in blue are part of the load analysis, the gray ones are defined under <ddue:codeInline>analyses/weightAndBalance</ddue:codeInline> and <ddue:codeInline>analyses/global</ddue:codeInline>.
+                            </ddue:para>
+                            <ddue:list class="bullet">
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        <ddue:legacyBold>Where do the loads act?</ddue:legacyBold> A <ddue:codeInline>&lt;loadApplicationPointSet&gt;</ddue:codeInline> defines points on a component, e.g. where the ribs of a wing cross a load reference line (see <ddue:codeInline>loadApplicationPointSetType</ddue:codeInline>).
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        <ddue:legacyBold>Which air loads occur?</ddue:legacyBold> An <ddue:codeInline>&lt;aeroCase&gt;</ddue:codeInline> holds the aerodynamic coefficients of the trimmed aircraft in one flight state, broken down to strips of the wings (see <ddue:codeInline>aeroCaseType</ddue:codeInline>).
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        <ddue:legacyBold>Which loads act on the structure?</ddue:legacyBold> A <ddue:codeInline>&lt;flightLoadCase&gt;</ddue:codeInline> references the <ddue:codeInline>&lt;aeroCase&gt;</ddue:codeInline> and the mass of the aircraft and adds the load factors. The forces and moments that follow are given at the load application points (see <ddue:codeInline>loadCaseType</ddue:codeInline>).
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        <ddue:legacyBold>Which load cases size the structure?</ddue:legacyBold> A <ddue:codeInline>&lt;loadEnvelope&gt;</ddue:codeInline> lists the load cases that are decisive for a component (see <ddue:codeInline>loadEnvelopeType</ddue:codeInline>).
+                                    </ddue:para>
+                                </ddue:listItem>
+                            </ddue:list>
+                            <ddue:para>
+                                Coefficients thus become forces and moments between the <ddue:codeInline>&lt;aeroCase&gt;</ddue:codeInline> and the <ddue:codeInline>&lt;flightLoadCase&gt;</ddue:codeInline>: the coefficients of the strips are multiplied by the dynamic pressure and their reference values, moved to the load application points and combined with the inertial loads.
+                                The formulas are given in <ddue:codeInline>coefficientsBreakdownStripType</ddue:codeInline>, the resulting loads in <ddue:codeInline>loadSetType</ddue:codeInline>.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Aerodynamic load cases and performance maps</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                An <ddue:codeInline>&lt;aeroCase&gt;</ddue:codeInline> differs from an <ddue:codeInline>&lt;aeroPerformanceMap&gt;</ddue:codeInline> in its purpose.
+                                The performance map gives the total coefficients of the aircraft over many flight states, e.g. for the calculation of a mission.
+                                The aerodynamic load case describes a single flight state, but tells how its loads are distributed over the aircraft.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Example</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The excerpt shows the references between the elements for a pull-up of a short-range airliner with a load factor of 2.5.
+                                The same aircraft and load case are used in the examples of all types named above.
+                            </ddue:para>
+                            <ddue:code language="XML" title="References between a flight load case, its aerodynamic load case and a load envelope">
+                                <![CDATA[
+<loadAnalysis>
+    <loadCases>
+        <flightLoadCases>
+            <flightLoadCase uID="pullUp">
+                <name>Pull-up, 2.5 g</name>
+                <specification>
+                    ...
+                    <aeroCaseUID>aeroCase_pullUp</aeroCaseUID>
+                    ...
+                </specification>
+                <loadData>
+                    ...
+                </loadData>
+            </flightLoadCase>
+            ...
+        </flightLoadCases>
+        <aeroCases>
+            <aeroCase uID="aeroCase_pullUp">
+                ...
+            </aeroCase>
+            ...
+        </aeroCases>
+    </loadCases>
+    <loadEnvelopes>
+        <loadEnvelope>
+            <name>Bending of the wing</name>
+            <description>Load cases with the largest and the smallest bending moment</description>
+            <pointSetUID>Wing_loadPoints</pointSetUID>
+            <loadCaseUIDs>
+                <uID>pullUp</uID>
+                <uID>pushOver</uID>
+            </loadCaseUIDs>
+        </loadEnvelope>
+    </loadEnvelopes>
+</loadAnalysis>
+                                ]]>
+                            </ddue:code>
+                        </ddue:content>
+                    </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
         </xsd:annotation>
@@ -26921,12 +27333,15 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Load application points</ddue:para>
+                        <ddue:para>Load application point sets</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            Multiple sets of scattered load application points can be defined. However, no specific information about the corresponding loads (e.g. whether aerodynamic or structural loads are involved) or mesh topologies are specified here, as such assumptions are tool-specific.
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Sets of points at which loads act, usually one per component.
+                                The sets contain geometry only; the loads are given in the load sets of the load cases, which reference a point set by its UID.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -26936,7 +27351,7 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="loadApplicationPointSet" maxOccurs="unbounded" type="loadApplicationPointSetType">
                         <xsd:annotation>
-                            <xsd:documentation>Single</xsd:documentation>
+                            <xsd:documentation>Load application point set</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:sequence>
@@ -26949,35 +27364,107 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Load application point set</ddue:para>
+                        <ddue:para>Points on a component at which loads are given</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
                         <ddue:content>
                             <ddue:para>
-                                A point set contains discrete spatial points at which loads are applied (e.g., aerodynamic or structural loads). A typical procedure in CPACS is as follows:
-                            </ddue:para>
-                            <ddue:para>
-                                <ddue:list class="bullet">
-                                    <ddue:listItem>
-                                        Reference a wing, fuselage or control surface by its <ddue:codeInline>@uID</ddue:codeInline> using the <ddue:codeInline>&lt;componentUID&gt;</ddue:codeInline> node.
-                                    </ddue:listItem>
-                                    <ddue:listItem>
-                                        Define a reference axis through the above component with the <ddue:codeInline>&lt;loadReferenceLine&gt;</ddue:codeInline> element to specify where a load distribution shall be applied.
-                                    </ddue:listItem>
-                                    <ddue:listItem>
-                                        Compute the intersections with (e.g.) ribs of the referenced component (wing, fuselage or control surface) and write the results into <ddue:codeInline>&lt;loadApplicationPoints&gt;</ddue:codeInline>.
-                                        This procedure results from common practice where the forces in structural analyses are typically introduced at structural elements such as ribs and spars.
-                                        With respect to preliminary aircraft design a two-dimensional load distribution is preferred.
-                                        However, an arbitrary distribution of the load application points is possible (without the intersection of structural elements with a reference axis in the previous step), for example to define discrete load distributions on the wing surface in streamwise and spanwise direction.
-                                    </ddue:listItem>
-                                    <ddue:listItem>
-                                        Specify the location and orientation of cut loads in the <ddue:codeInline>&lt;cutLoadIntegrationPoints&gt;</ddue:codeInline> element and the corresponding connectivity information in the <ddue:codeInline>&lt;connectivities&gt;</ddue:codeInline> node.
-                                    </ddue:listItem>
-                                </ddue:list>
+                                A load analysis replaces the distributed loads on a component, e.g. the pressure on a wing, by forces and moments at a limited number of points.
+                                The point set defines these points once, so that all load cases can use them, and aerodynamics, mass and structure exchange their loads at the same places.
+                                It contains no loads: those are given in the load sets that reference the point set (see <ddue:codeInline>loadSetType</ddue:codeInline>).
                             </ddue:para>
                             <ddue:mediaLink>
-                                <ddue:image xlink:href="loadReferenceLine"/>
+                                <ddue:image xlink:href="loadApplicationPoints"/>
                             </ddue:mediaLink>
+                            <ddue:para>
+                                The figure shows the point set of the example below in a top view of the wing.
+                                The points follow from the structure, because the ribs are the parts that introduce the loads into the wing box:
+                            </ddue:para>
+                            <ddue:list class="bullet">
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        <ddue:codeInline>&lt;componentUID&gt;</ddue:codeInline> names the component the loads act on, usually a wing, a fuselage or a control surface. For a symmetric component, <ddue:codeInline>@symmetry</ddue:codeInline> tells which side is meant.
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        The <ddue:codeInline>&lt;loadReferenceLine&gt;</ddue:codeInline> runs through the component from the root to the tip, here halfway between the spars. It is the axis at which the loads are given, similar to the axis of a beam.
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        The <ddue:codeInline>&lt;loadApplicationPoints&gt;</ddue:codeInline> lie where the ribs cross the load reference line. Each of them collects the loads of the region around it. The forces and moments at these points are the nodal loads.
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        The <ddue:codeInline>&lt;cutLoadIntegrationPoints&gt;</ddue:codeInline> lie between the load application points. At each of them the component is thought to be cut; the forces and moments transferred there are the cut loads, e.g. the bending moment of the wing.
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        <ddue:codeInline>&lt;connectivities&gt;</ddue:codeInline> optionally connect load application points by beams with a given stiffness.
+                                    </ddue:para>
+                                </ddue:listItem>
+                            </ddue:list>
+                            <ddue:para>
+                                This procedure is common practice in preliminary design, but it is not mandatory.
+                                The points can also be distributed over a surface, e.g. in chordwise and spanwise direction, and the load reference line can be omitted.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Coordinates</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The load reference line is given relative to the component, the load application points and the cut load integration points in the CPACS coordinate system.
+                                Changing the shape of the wing therefore moves the load reference line with it, while the points have to be computed again.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Example</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The excerpt shows the point set of the right wing.
+                                The load reference line has a kink at the end of the first segment, and its points lie at 40 %, 43 % and 47.5 % of the chord, midway between the lower and the upper surface.
+                                The 16 load application points lie at the ribs, the 15 cut load integration points midway between them.
+                            </ddue:para>
+                            <ddue:code language="XML" title="Load application points at the ribs of a wing">
+                                <![CDATA[
+<loadApplicationPointSet uID="Wing_loadPoints">
+    <componentUID symmetry="def">Wing</componentUID>
+    <loadReferenceLine>
+        <loadReferencePoint>
+            <eta>0</eta>
+            <xsi>0.4</xsi>
+            <relHeight>0.5</relHeight>
+            <referenceUID>Wing_componentSegment</referenceUID>
+        </loadReferencePoint>
+        <loadReferencePoint>
+            <eta>1</eta>
+            <xsi>0.43</xsi>
+            <relHeight>0.5</relHeight>
+            <referenceUID>Wing_segment1</referenceUID>
+        </loadReferencePoint>
+        <loadReferencePoint>
+            <eta>1</eta>
+            <xsi>0.475</xsi>
+            <relHeight>0.5</relHeight>
+            <referenceUID>Wing_componentSegment</referenceUID>
+        </loadReferencePoint>
+    </loadReferenceLine>
+    <loadApplicationPoints>
+        <pointIDs>1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16</pointIDs>
+        <x>12.003;12.213;12.424;12.635;12.845;13.056;13.267;13.515;13.998;14.384;14.771;15.157;15.544;15.93;16.317;16.704</x>
+        <y>0;0.782;1.563;2.345;3.127;3.909;4.69;5.607;6.72;7.612;8.504;9.395;10.287;11.179;12.07;12.962</y>
+        <z>-1;-0.917;-0.834;-0.751;-0.668;-0.585;-0.502;-0.404;-0.294;-0.205;-0.116;-0.027;0.061;0.15;0.239;0.328</z>
+    </loadApplicationPoints>
+    <cutLoadIntegrationPoints>
+        <pointIDs>1;2;3;4;5;6;7;8;9;10;11;12;13;14;15</pointIDs>
+        <x>12.108;12.319;12.529;12.74;12.951;13.161;13.39;13.756;14.191;14.577;14.964;15.35;15.737;16.124;16.51</x>
+        <y>0.391;1.172;1.954;2.736;3.518;4.3;5.148;6.164;7.166;8.058;8.95;9.841;10.733;11.625;12.516</y>
+        <z>-0.958;-0.875;-0.792;-0.709;-0.626;-0.543;-0.453;-0.349;-0.249;-0.16;-0.072;0.017;0.106;0.195;0.283</z>
+    </cutLoadIntegrationPoints>
+</loadApplicationPointSet>
+                                ]]>
+                            </ddue:code>
                         </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
@@ -26988,38 +27475,27 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="componentUID" type="stringUIDBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                    UID of a wing, fuselage or control surface
-                            </xsd:documentation>
+                            <xsd:documentation>UID of the component the loads act on, e.g. a wing, a fuselage or a control surface</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="loadReferenceLine" minOccurs="0" type="loadReferenceLineType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                    Reference axis (line) for load distribution
-                            </xsd:documentation>
+                            <xsd:documentation>Axis through the component along which the loads are given</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="loadApplicationPoints" minOccurs="0" type="loadApplicationPointsType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                List of points at which load vectors are
-                                applied to
-                            </xsd:documentation>
+                            <xsd:documentation>Points at which nodal loads are given</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="cutLoadIntegrationPoints" minOccurs="0" type="cutLoadPointsType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                    List of points at which cut loads are applied to
-                            </xsd:documentation>
+                            <xsd:documentation>Points at which cut loads are given</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="connectivities" minOccurs="0" type="connectivitiesType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                    Connectivity properties between points
-                            </xsd:documentation>
+                            <xsd:documentation>Beams between load application points</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -27039,6 +27515,15 @@ cpacs@dlr.de
                     <ddue:summary>
                         <ddue:para>Load application points</ddue:para>
                     </ddue:summary>
+                    <ddue:remarks>
+                        <ddue:content>
+                            <ddue:para>
+                                The points are given as vectors: the entries with the same index in <ddue:codeInline>&lt;pointIDs&gt;</ddue:codeInline>, <ddue:codeInline>&lt;x&gt;</ddue:codeInline>, <ddue:codeInline>&lt;y&gt;</ddue:codeInline> and <ddue:codeInline>&lt;z&gt;</ddue:codeInline> belong to one point.
+                                The order of the points is also the order of the values in the load sets.
+                                It should follow the load reference line, from the root to the tip of a wing.
+                            </ddue:para>
+                        </ddue:content>
+                    </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
         </xsd:annotation>
@@ -27047,22 +27532,22 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="pointIDs" type="posIntVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>IDs</xsd:documentation>
+                            <xsd:documentation>IDs of the points, unique within the vector</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="x" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Vector of x coordinates of the load application points</xsd:documentation>
+                            <xsd:documentation>X coordinates in the CPACS coordinate system [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="y" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Vector of y coordinates of the load application points</xsd:documentation>
+                            <xsd:documentation>Y coordinates in the CPACS coordinate system [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="z" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Vector of z coordinates of the load application points</xsd:documentation>
+                            <xsd:documentation>Z coordinates in the CPACS coordinate system [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -27075,8 +27560,16 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Load breakdown</ddue:para>
+                        <ddue:para>Breakdown of the loads by their origin</ddue:para>
                     </ddue:summary>
+                    <ddue:remarks>
+                        <ddue:content>
+                            <ddue:para>
+                                Contributions that add up to the forces and moments of the load set.
+                                Each of them has one value per point, in the same order as the load set.
+                            </ddue:para>
+                        </ddue:content>
+                    </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
         </xsd:annotation>
@@ -27085,27 +27578,27 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="inertialLoads" minOccurs="0" type="subLoadType">
                         <xsd:annotation>
-                            <xsd:documentation>Contribution of the inertial loads</xsd:documentation>
+                            <xsd:documentation>Inertial loads, including the weight</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="aeroLoads" minOccurs="0" type="subLoadType">
                         <xsd:annotation>
-                            <xsd:documentation>Contribution of the aerodynamic loads</xsd:documentation>
+                            <xsd:documentation>Air loads</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="propulsionLoads" minOccurs="0" type="subLoadType">
                         <xsd:annotation>
-                            <xsd:documentation>Contribution of the propulsion loads</xsd:documentation>
+                            <xsd:documentation>Loads of the engines and propellers</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="landingGearLoads" minOccurs="0" type="subLoadType">
                         <xsd:annotation>
-                            <xsd:documentation>Contribution of the landing gear loads</xsd:documentation>
+                            <xsd:documentation>Loads of the landing gears</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="remainingLoads" minOccurs="0" type="subLoadType">
                         <xsd:annotation>
-                            <xsd:documentation>Contribution of the remaining loads</xsd:documentation>
+                            <xsd:documentation>Remaining loads</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -27121,8 +27614,11 @@ cpacs@dlr.de
                         <ddue:para>Accelerations</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>Translational or rotational accelerations acting
-                        on the aircraft</ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Load factors and rotational accelerations at the center of gravity of the aircraft.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -27132,12 +27628,12 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="loadFactors" type="loadCaseLoadFactorsType">
                         <xsd:annotation>
-                            <xsd:documentation>Load factors acting at the aircraft centre of gravity</xsd:documentation>
+                            <xsd:documentation>Load factors at the center of gravity</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="rotation" type="pointXYZType">
                         <xsd:annotation>
-                            <xsd:documentation>Rotational accelerations acting around aircraft centre of gravity [deg/s^2]</xsd:documentation>
+                            <xsd:documentation>Rotational accelerations about the axes of the CPACS coordinate system, through the center of gravity [deg/s^2]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -27150,10 +27646,15 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Gust definition</ddue:para>
+                        <ddue:para>Gust</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>The coordinate system of the gust corresponds to the CPACS coordinate system.</ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Discrete gust that hits the aircraft, described by its shape, direction, length and velocity.
+                                The directions refer to the CPACS coordinate system.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -27163,15 +27664,26 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="gustShape">
                         <xsd:annotation>
-                            <xsd:documentation>Parameters describing the shape of the gust</xsd:documentation>
+                            <xsd:documentation>Shape of the gust velocity along the flight path</xsd:documentation>
                         </xsd:annotation>
                         <xsd:complexType>
                             <xsd:simpleContent>
                                 <xsd:restriction base="stringBaseType">
-                                    <!-- TODO (DRL-SR): Are these options clear or do we need further descriptions or illustrations? -->
-                                    <xsd:enumeration value="1-cos"/>
-                                    <xsd:enumeration value="ramp"/>
-                                    <xsd:enumeration value="sharpEdge"/>
+                                    <xsd:enumeration value="1-cos">
+                                        <xsd:annotation>
+                                            <xsd:documentation>The velocity rises and falls again in the shape of a cosine.</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:enumeration>
+                                    <xsd:enumeration value="ramp">
+                                        <xsd:annotation>
+                                            <xsd:documentation>The velocity rises linearly along the gust length and then stays constant.</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:enumeration>
+                                    <xsd:enumeration value="sharpEdge">
+                                        <xsd:annotation>
+                                            <xsd:documentation>The velocity jumps to its largest value; the gust length is not needed.</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:enumeration>
                                 </xsd:restriction>
                             </xsd:simpleContent>
                         </xsd:complexType>
@@ -27179,23 +27691,17 @@ cpacs@dlr.de
                     <!-- TODO (DRL-SR): Is this definition sufficient and clear? Are some CS25 values (referenceGustVelocity, gustGradientDistance, designGustVelocity) required? -->
                     <xsd:element name="gustAngle" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Angle between gust and vehicle [deg] (e.g., 0deg: from right to left; 90 deg: downwards; 180deg: from left to right; 270/-90deg: upwards)
-                            </xsd:documentation>
+                            <xsd:documentation>Direction of the gust (0 deg: from right to left; 90 deg: downwards; 180 deg: from left to right; 270 deg or -90 deg: upwards) [deg]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="gustLength" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Gust length: length of ramp or gradient distance of 1-cos gust
-                            </xsd:documentation>
+                            <xsd:documentation>Length of the ramp, or gradient distance of a 1-cos gust, i.e. the distance to its maximum velocity [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="gustVelocity" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Gust velocity
-                            </xsd:documentation>
+                            <xsd:documentation>Largest velocity of the gust [m/s]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -27210,6 +27716,14 @@ cpacs@dlr.de
                     <ddue:summary>
                         <ddue:para>Load factors</ddue:para>
                     </ddue:summary>
+                    <ddue:remarks>
+                        <ddue:content>
+                            <ddue:para>
+                                The load factor relates the resulting force on the aircraft without its weight to the weight.
+                                A positive <ddue:codeInline>&lt;nZ&gt;</ddue:codeInline> corresponds to a force upwards, i.e. in the direction of the z-axis: it is 1 in steady level flight and 2.5 in a pull-up with 2.5 g.
+                            </ddue:para>
+                        </ddue:content>
+                    </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
         </xsd:annotation>
@@ -27218,23 +27732,17 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="nX" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Load factor in x-direction
-                            </xsd:documentation>
+                            <xsd:documentation>Load factor in x-direction [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="nY" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Load factor in y-direction
-                            </xsd:documentation>
+                            <xsd:documentation>Load factor in y-direction [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="nZ" minOccurs="0" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Load factor in z-direction
-                            </xsd:documentation>
+                            <xsd:documentation>Load factor in z-direction, 1 in steady level flight [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -27247,10 +27755,14 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Load case specification</ddue:para>
+                        <ddue:para>Conditions of a load case</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>Input values defining a load case</ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                The conditions consist of the flight state, the source of the air loads (<ddue:codeInline>&lt;aeroCaseUID&gt;</ddue:codeInline>), the load conditions, e.g. load factors and gusts, and the configuration and mass of the aircraft.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -27260,30 +27772,22 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="environment" type="environmentType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Environment
-                            </xsd:documentation>
+                            <xsd:documentation>Atmospheric conditions</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="altitude" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Altitude above sea level
-                            </xsd:documentation>
+                            <xsd:documentation>Altitude above sea level [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="machNumber" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Mach number
-                            </xsd:documentation>
+                            <xsd:documentation>Mach number [-]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="aeroCaseUID" minOccurs="0" type="stringUIDBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                UID of the aerodynamic loads (aeroCase)
-                            </xsd:documentation>
+                            <xsd:documentation>UID of the aerodynamic load case (aeroCase) the air loads are determined from</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <!--xsd:element name="configurationUID" type="stringUIDBaseType" minOccurs="0" maxOccurs="1">
@@ -27295,32 +27799,28 @@ cpacs@dlr.de
                     </xsd:element-->
                     <xsd:element name="controllerDescription" minOccurs="0" type="stringBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Controller description. Note: Since there is no controller description in CPACS yet, the expected content of this string element has to be defined individually for each project.
-                            </xsd:documentation>
+                            <xsd:documentation>Description of the flight controller. The content is agreed upon in each project, since CPACS does not define a controller description yet.</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <!-- xsd:element name="flightPoint" type="loadCaseFlightPointType"/-->
                     <xsd:element name="loadCaseSuperposition" minOccurs="0" type="loadCaseSuperpositionType">
                         <xsd:annotation>
-                            <xsd:documentation>Superposition of other load cases</xsd:documentation>
+                            <xsd:documentation>Load cases superimposed on this load case</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="loadConditions" type="flightLoadConditionsType">
                         <xsd:annotation>
-                            <xsd:documentation>Conditions the load case is defined by</xsd:documentation>
+                            <xsd:documentation>Load conditions, e.g. load factors and gusts</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="configuration" minOccurs="0" type="configurationType">
                         <xsd:annotation>
-                            <xsd:documentation>Configuration the load case refers to</xsd:documentation>
+                            <xsd:documentation>Configuration of the aircraft, e.g. deflections of the control surfaces</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="weightAndBalanceUID" type="stringUIDBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                UID referencing the mass state of aircraft for this load case
-                            </xsd:documentation>
+                            <xsd:documentation>UID of the mass description of the aircraft</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -27335,6 +27835,14 @@ cpacs@dlr.de
                     <ddue:summary>
                         <ddue:para>Load cases</ddue:para>
                     </ddue:summary>
+                    <ddue:remarks>
+                        <ddue:content>
+                            <ddue:para>
+                                Load cases by the situation in which they occur.
+                                The aerodynamic load cases (<ddue:codeInline>&lt;aeroCases&gt;</ddue:codeInline>) do not load the structure by themselves: they provide the air loads for the flight load cases that reference them.
+                            </ddue:para>
+                        </ddue:content>
+                    </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
         </xsd:annotation>
@@ -27358,7 +27866,7 @@ cpacs@dlr.de
                     </xsd:element>
                     <xsd:element name="aeroCases" minOccurs="0" type="aeroCasesType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic load cases</xsd:documentation>
+                            <xsd:documentation>Aerodynamic load cases, the source of the air loads of the flight load cases</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -27371,11 +27879,14 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Load case superposition</ddue:para>
+                        <ddue:para>Superposition of load cases</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>List of uIDs referencing load cases that are superimposed to the current load case
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Load cases whose loads are superimposed on those of this load case.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -27385,9 +27896,7 @@ cpacs@dlr.de
                 <xsd:sequence>
                     <xsd:element name="loadCaseUID" maxOccurs="unbounded" type="stringUIDBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                UID reference to another load case to be superimposed
-                            </xsd:documentation>
+                            <xsd:documentation>UID of a load case to be superimposed</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:sequence>
@@ -27400,10 +27909,112 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Load case</ddue:para>
+                        <ddue:para>Load case with its conditions and the resulting loads</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>This node defines the load case</ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                A load case describes one situation the structure has to withstand, e.g. a pull-up or a gust.
+                                <ddue:codeInline>&lt;specification&gt;</ddue:codeInline> contains the conditions, <ddue:codeInline>&lt;loadData&gt;</ddue:codeInline> the resulting forces and moments.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Origin of the loads</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The loads on a component are the sum of several contributions.
+                                In flight, these are mainly the air loads and the inertial loads:
+                            </ddue:para>
+                            <ddue:list class="bullet">
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        The air loads come from the aerodynamic load case named in <ddue:codeInline>&lt;aeroCaseUID&gt;</ddue:codeInline>. The coefficients of its strips are converted to forces and moments at the load application points (see <ddue:codeInline>coefficientsBreakdownStripType</ddue:codeInline>).
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        The inertial loads, including the weight, follow from the masses and the load factors. In steady flight with the load factor nZ, a mass m exerts the force −nZ · m · g along the z-axis. The mass state of the aircraft is given by <ddue:codeInline>&lt;weightAndBalanceUID&gt;</ddue:codeInline>.
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        Further contributions are e.g. the loads of engines and landing gears.
+                                    </ddue:para>
+                                </ddue:listItem>
+                            </ddue:list>
+                            <ddue:para>
+                                The flight state is given in both load cases.
+                                Altitude, Mach number, configuration and mass of the flight load case have to agree with those of the aerodynamic load case it references.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Load level</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The loads in <ddue:codeInline>&lt;loadData&gt;</ddue:codeInline> do not contain the <ddue:codeInline>&lt;safetyFactor&gt;</ddue:codeInline> if <ddue:codeInline>&lt;sizingType&gt;</ddue:codeInline> is <ddue:codeInline>limitLoad</ddue:codeInline> or not given.
+                                Whoever sizes the structure for ultimate loads multiplies the limit loads by this factor.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Example</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The excerpt shows the flight load case of a pull-up with the load factor 2.5 at the design cruise speed.
+                                It uses the aerodynamic load case of the example in <ddue:codeInline>aeroCaseType</ddue:codeInline>; the load sets are shown in <ddue:codeInline>loadSetType</ddue:codeInline>.
+                            </ddue:para>
+                            <ddue:code language="XML" title="Flight load case of a pull-up">
+                                <![CDATA[
+<flightLoadCase uID="pullUp">
+    <name>Pull-up, 2.5 g</name>
+    <specification>
+        <environment>
+            <atmosphericModel>ISA</atmosphericModel>
+        </environment>
+        <altitude>0</altitude>
+        <machNumber>0.45</machNumber>
+        <aeroCaseUID>aeroCase_pullUp</aeroCaseUID>
+        <loadConditions>
+            <safetyFactor>1.5</safetyFactor>
+            <accelerations>
+                <loadFactors>
+                    <nX>0</nX>
+                    <nY>0</nY>
+                    <nZ>2.5</nZ>
+                </loadFactors>
+                <rotation>
+                    <x>0</x>
+                    <y>0</y>
+                    <z>0</z>
+                </rotation>
+            </accelerations>
+            <rotationRates>
+                <x>0</x>
+                <y>5.504</y>
+                <z>0</z>
+            </rotationRates>
+            <sizingType>limitLoad</sizingType>
+            <designSpeed>VC</designSpeed>
+        </loadConditions>
+        <configuration>
+            <configurationDefinitionUID>clean</configurationDefinitionUID>
+            <controlElements>
+                <controlElement>
+                    <controlDeviceUID>Elevator</controlDeviceUID>
+                    <controlParameter>-0.35614</controlParameter>
+                </controlElement>
+            </controlElements>
+        </configuration>
+        <weightAndBalanceUID>massCase_MTOM</weightAndBalanceUID>
+    </specification>
+    <loadData>
+        <nodalLoadSets>
+            ...
+        </nodalLoadSets>
+        <cutLoadSets>
+            ...
+        </cutLoadSets>
+    </loadData>
+</flightLoadCase>
+                                ]]>
+                            </ddue:code>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -27423,12 +28034,12 @@ cpacs@dlr.de
                     </xsd:element>
                     <xsd:element name="specification" type="loadCaseSpecificationType">
                         <xsd:annotation>
-                            <xsd:documentation>Specification</xsd:documentation>
+                            <xsd:documentation>Conditions of the load case</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="loadData" minOccurs="0" type="flightLoadDataType">
                         <xsd:annotation>
-                            <xsd:documentation>Resulting loads</xsd:documentation>
+                            <xsd:documentation>Resulting forces and moments</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -27449,9 +28060,11 @@ cpacs@dlr.de
                         <ddue:para>Load envelopes</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>The loads envelope is the results of the loadsAnalysis
-                            and lists those loadcases that are limiting for the design
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Load envelopes, each listing the load cases that size one component.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -27474,11 +28087,41 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Load envelope</ddue:para>
+                        <ddue:para>Load cases that size a component</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>List of load cases defining a load envelope
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                A load analysis computes many load cases, but only a few of them determine the dimensions of the structure.
+                                A load envelope lists these load cases for one component, i.e. those that cause the largest or the smallest value of a load at any of its points.
+                                A sizing tool then only has to consider the load cases in the envelope.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:codeInline>&lt;loadCaseUIDs&gt;</ddue:codeInline> contains the UIDs of load cases, e.g. of a <ddue:codeInline>&lt;flightLoadCase&gt;</ddue:codeInline>, and not those of load sets.
+                                The load set for the component is the one with the same <ddue:codeInline>&lt;pointSetUID&gt;</ddue:codeInline> as the envelope.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Example</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The excerpt shows the envelope of a wing for the bending moment, taken from the three load cases in the figure of <ddue:codeInline>loadSetType</ddue:codeInline>.
+                                The pull-up has the largest bending moment at all points and the push-over the smallest.
+                                The level flight lies in between and does not size the wing, so it is not listed.
+                            </ddue:para>
+                            <ddue:code language="XML" title="Load envelope with two of three load cases">
+                                <![CDATA[
+<loadEnvelope>
+    <name>Bending of the wing</name>
+    <description>Load cases with the largest and the smallest bending moment</description>
+    <pointSetUID>Wing_loadPoints</pointSetUID>
+    <loadCaseUIDs>
+        <uID>pullUp</uID>
+        <uID>pushOver</uID>
+    </loadCaseUIDs>
+</loadEnvelope>
+                                ]]>
+                            </ddue:code>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -27498,13 +28141,12 @@ cpacs@dlr.de
                     </xsd:element>
                     <xsd:element name="pointSetUID" type="stringUIDBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>UID of the corresponding point set
-                            </xsd:documentation>
+                            <xsd:documentation>UID of the load application point set of the component</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="loadCaseUIDs" type="uIDSequenceType">
                         <xsd:annotation>
-                            <xsd:documentation>List of uIDs defining the loads envelope</xsd:documentation>
+                            <xsd:documentation>UIDs of the load cases</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -27519,6 +28161,14 @@ cpacs@dlr.de
                     <ddue:summary>
                         <ddue:para>Load reference line</ddue:para>
                     </ddue:summary>
+                    <ddue:remarks>
+                        <ddue:content>
+                            <ddue:para>
+                                Straight lines between consecutive load reference points, for a wing from the root to the tip.
+                                A kink of the line, e.g. at the kink of a wing, needs a load reference point of its own.
+                            </ddue:para>
+                        </ddue:content>
+                    </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
         </xsd:annotation>
@@ -27540,8 +28190,16 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Load reference point</ddue:para>
+                        <ddue:para>Point of a load reference line</ddue:para>
                     </ddue:summary>
+                    <ddue:remarks>
+                        <ddue:content>
+                            <ddue:para>
+                                The point is given either by its coordinates or relative to a wing segment or component segment, which keeps it in place when the shape of the wing changes.
+                                The coordinates <ddue:codeInline>&lt;eta&gt;</ddue:codeInline> and <ddue:codeInline>&lt;xsi&gt;</ddue:codeInline> are defined in <ddue:codeInline>wingSegmentType</ddue:codeInline> and <ddue:codeInline>componentSegmentType</ddue:codeInline>.
+                            </ddue:para>
+                        </ddue:content>
+                    </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
         </xsd:annotation>
@@ -27551,43 +28209,39 @@ cpacs@dlr.de
                     <xsd:sequence>
                         <xsd:element name="x" type="doubleBaseType">
                             <xsd:annotation>
-                                <xsd:documentation>X coordinate</xsd:documentation>
+                                <xsd:documentation>X coordinate [m]</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                         <xsd:element name="y" minOccurs="0" type="doubleBaseType">
                             <xsd:annotation>
-                                <xsd:documentation>Y coordinate</xsd:documentation>
+                                <xsd:documentation>Y coordinate [m]</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                         <xsd:element name="z" minOccurs="0" type="doubleBaseType">
                             <xsd:annotation>
-                                <xsd:documentation>Z coordinate</xsd:documentation>
+                                <xsd:documentation>Z coordinate [m]</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                     </xsd:sequence>
                     <xsd:sequence>
                         <xsd:element name="eta" type="doubleBaseType">
                             <xsd:annotation>
-                                <xsd:documentation>Relative spanwise position. Eta refers to the segment or componentSegment depending on the referenced UID.</xsd:documentation>
+                                <xsd:documentation>Relative spanwise position in the segment or component segment given by referenceUID [-]</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                         <xsd:element name="xsi" type="doubleBaseType">
                             <xsd:annotation>
-                                <xsd:documentation>Relative chordwise position. Xsi refers to the segment or componentSegment depending on the referenced UID.</xsd:documentation>
+                                <xsd:documentation>Relative chordwise position in the segment or component segment given by referenceUID [-]</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                         <xsd:element name="relHeight" minOccurs="0" type="doubleBaseType">
                             <xsd:annotation>
-                                <xsd:documentation>Relative height position.
-                                relHeight is relative to the local airfoil thickness.</xsd:documentation>
+                                <xsd:documentation>Relative height position in the local airfoil thickness, from 0 on the lower surface to 1 on the upper surface [-]</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                         <xsd:element name="referenceUID" type="stringUIDBaseType">
                             <xsd:annotation>
-                                <xsd:documentation>This reference UID determines the reference coordinate system.
-                            If it points to a segment, then the eta-xsi values are considered to be in segment
-                            eta-xsi coordinates; if it points to a componentSegment,
-                            then componentSegment eta-xsi coordinates are used.</xsd:documentation>
+                                <xsd:documentation>UID of the segment or component segment that eta and xsi refer to</xsd:documentation>
                             </xsd:annotation>
                         </xsd:element>
                     </xsd:sequence>
@@ -27604,9 +28258,11 @@ cpacs@dlr.de
                         <ddue:para>Load sets</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            A list of load sets
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Load sets, usually one per load application point set, i.e. one per component.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -27629,10 +28285,105 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Load set</ddue:para>
+                        <ddue:para>Forces and moments at the points of a point set</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>A set of forces and moments</ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                A load set gives a force and a moment for each point of the point set named in <ddue:codeInline>&lt;pointSetUID&gt;</ddue:codeInline> (see <ddue:codeInline>loadApplicationPointSetType</ddue:codeInline>).
+                                Which points are meant follows from where the load set is used:
+                            </ddue:para>
+                            <ddue:list class="bullet">
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        In <ddue:codeInline>&lt;nodalLoadSets&gt;</ddue:codeInline>, the values belong to the <ddue:codeInline>&lt;loadApplicationPoints&gt;</ddue:codeInline>. Each value is the sum of all loads on the region around the point: air loads, inertial loads and further contributions.
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        In <ddue:codeInline>&lt;cutLoadSets&gt;</ddue:codeInline>, the values belong to the <ddue:codeInline>&lt;cutLoadIntegrationPoints&gt;</ddue:codeInline>. Each value is the sum of all loads on the free side of the cut, for a wing the part between the cut and the tip, with the moments about the point of the cut. It is the load the outer part exerts on the inner part.
+                                    </ddue:para>
+                                </ddue:listItem>
+                            </ddue:list>
+                            <ddue:para>
+                                Nodal loads and cut loads contain the same information.
+                                The cut force between two load application points is the sum of the nodal forces farther out; for the cut moment, the moments of these forces about the point of the cut are added to the nodal moments.
+                            </ddue:para>
+                            <ddue:mediaLink>
+                                <ddue:image xlink:href="loadSets"/>
+                            </ddue:mediaLink>
+                            <ddue:para>
+                                Figure (a) shows the vertical nodal loads on a wing in a pull-up.
+                                The inertial loads of the wing and its fuel act downwards and relieve the wing of a part of the air loads.
+                                The values vary with the distance between the points, because each point collects the loads of its region.
+                                Figures (b) and (c) show the cut loads of three load cases: the shear force and the bending moment increase from the tip to the root.
+                            </ddue:para>
+                            <ddue:para>
+                                <ddue:legacyBold>Rules</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:list class="bullet">
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        Forces and moments are given along and about the axes of the CPACS coordinate system. Only for cut load integration points with an orientation do the axes of the point apply (see <ddue:codeInline>cutLoadPointsType</ddue:codeInline>).
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        All vectors have one value per point, in the order of the points in the point set.
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        The contributions in <ddue:codeInline>&lt;loadBreakdown&gt;</ddue:codeInline> add up to the values of the load set.
+                                    </ddue:para>
+                                </ddue:listItem>
+                                <ddue:listItem>
+                                    <ddue:para>
+                                        The relation to the safety factor is described in <ddue:codeInline>loadCaseType</ddue:codeInline>.
+                                    </ddue:para>
+                                </ddue:listItem>
+                            </ddue:list>
+                            <ddue:para>
+                                <ddue:legacyBold>Example</ddue:legacyBold>
+                            </ddue:para>
+                            <ddue:para>
+                                The excerpt shows the nodal loads of figure (a) for the 16 load application points of the example in <ddue:codeInline>loadApplicationPointSetType</ddue:codeInline>.
+                                At the tenth point, air loads of 29457.4 N and inertial loads of −6770.7 N result in a vertical force of 22686.7 N.
+                            </ddue:para>
+                            <ddue:code language="XML" title="Nodal loads of a wing with their breakdown">
+                                <![CDATA[
+<loadSet uID="nodalLoads_pullUp">
+    <pointSetUID>Wing_loadPoints</pointSetUID>
+    <fx>-1462.6;-2921.4;-3446.9;-3664;-3885.9;-3899.4;-4169.4;-4957.7;-4858.7;-4170;-4088;-3778.2;-3532.5;-3201.7;-2508.2;-2398.8</fx>
+    <fy>-1581.9;-3159.7;-2886;-2770.4;-2487.4;-2426.8;-2365.2;-2034.9;-1356.9;-932.4;-882.2;-712.2;-632.9;-526.9;-399.1;-371.6</fy>
+    <fz>10491.5;22100.3;22683.7;23718.8;23064.4;23788.3;24369.1;28681.1;28014.7;22686.7;22808.3;20557.3;19411.5;19170.2;15103.2;14440.9</fz>
+    <mx>1891.4;-314.9;-435;-334.9;-443.1;-505;406.6;469.8;-1920.7;-417.6;-681.2;-429.7;-1007.4;-472.7;-1667.5;-554.4</mx>
+    <my>8612.5;17190.2;18016.9;17578;17025.4;15902.8;15301;15966.7;15540.9;11885.1;10768;9147.9;8111.6;6577.9;5505.8;4440.8</my>
+    <mz>-11.3;-477;-462.6;-583.6;-519.4;-550.1;-397.7;-827.7;-1623.6;-1081.1;-1073.7;-865;-830;-641.4;-606.2;-384.3</mz>
+    <loadBreakdown>
+        <inertialLoads>
+            <name>Wing structure and fuel</name>
+            <fx>0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0</fx>
+            <fy>0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0</fy>
+            <fz>-8664.9;-16163.5;-14714.7;-13299.1;-11968.7;-10705.1;-10261.4;-10597.9;-8923.2;-6770.7;-5755.9;-4819.6;-3976;-1547;-964.3;-806.2</fz>
+            <mx>-1682.2;107;93.5;88.6;85.5;79.8;-254.4;-376.4;611.1;77.9;72.8;64.2;59.7;142.1;17.9;-19.3</mx>
+            <my>2539.7;3574.3;2879.2;2264.8;1746.2;1290.2;1053.4;1079.3;204.6;245;138;60.5;0.5;-66.4;-23.4;-14.6</my>
+            <mz>0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0</mz>
+        </inertialLoads>
+        <aeroLoads>
+            <name>Strips of the aerodynamic load case</name>
+            <fx>-1462.6;-2921.4;-3446.9;-3664;-3885.9;-3899.4;-4169.4;-4957.7;-4858.7;-4170;-4088;-3778.2;-3532.5;-3201.7;-2508.2;-2398.8</fx>
+            <fy>-1581.9;-3159.7;-2886;-2770.4;-2487.4;-2426.8;-2365.2;-2034.9;-1356.9;-932.4;-882.2;-712.2;-632.9;-526.9;-399.1;-371.6</fy>
+            <fz>19156.4;38263.8;37398.4;37017.9;35033.1;34493.4;34630.5;39279;36937.9;29457.4;28564.2;25376.9;23387.5;20717.2;16067.5;15247.1</fz>
+            <mx>3573.6;-421.9;-528.5;-423.5;-528.6;-584.8;661;846.2;-2531.8;-495.5;-754;-493.9;-1067.1;-614.8;-1685.4;-535.1</mx>
+            <my>6072.8;13615.9;15137.7;15313.2;15279.2;14612.6;14247.6;14887.4;15336.3;11640.1;10630;9087.4;8111.1;6644.3;5529.2;4455.4</my>
+            <mz>-11.3;-477;-462.6;-583.6;-519.4;-550.1;-397.7;-827.7;-1623.6;-1081.1;-1073.7;-865;-830;-641.4;-606.2;-384.3</mz>
+        </aeroLoads>
+    </loadBreakdown>
+</loadSet>
+                                ]]>
+                            </ddue:code>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -27649,100 +28400,72 @@ cpacs@dlr.de
                     </xsd:element>
                     <xsd:element name="pointSetUID" type="stringUIDBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                UID of load application point set (analysis/global/loadApplicationPoints)
-                            </xsd:documentation>
+                            <xsd:documentation>UID of the load application point set</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="fx" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Force in x-direction [N]
-                            </xsd:documentation>
+                            <xsd:documentation>Forces in x-direction [N]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="fy" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Force in y-direction [N]
-                            </xsd:documentation>
+                            <xsd:documentation>Forces in y-direction [N]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="fz" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Force in z-direction [N]
-                            </xsd:documentation>
+                            <xsd:documentation>Forces in z-direction [N]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="mx" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Moment around x-axis [Nm]
-                            </xsd:documentation>
+                            <xsd:documentation>Moments about the x-axis [Nm]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="my" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Moment around y-axis [Nm]
-                            </xsd:documentation>
+                            <xsd:documentation>Moments about the y-axis [Nm]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="mz" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Moment around z-axis [Nm]
-                            </xsd:documentation>
+                            <xsd:documentation>Moments about the z-axis [Nm]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="dx" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Nodal displacement in x-direction [m]
-                            </xsd:documentation>
+                            <xsd:documentation>Displacements in x-direction [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="dy" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Nodal displacement in y-direction [m]
-                            </xsd:documentation>
+                            <xsd:documentation>Displacements in y-direction [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="dz" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Nodal displacement in z-direction [m]
-                            </xsd:documentation>
+                            <xsd:documentation>Displacements in z-direction [m]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="phix" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Nodal rotation around x-axis [deg]
-                            </xsd:documentation>
+                            <xsd:documentation>Rotations about the x-axis [deg]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="phiy" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Nodal rotation around y-axis [deg]
-                            </xsd:documentation>
+                            <xsd:documentation>Rotations about the y-axis [deg]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="phiz" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Nodal rotation around z-axis [deg]
-                            </xsd:documentation>
+                            <xsd:documentation>Rotations about the z-axis [deg]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="loadBreakdown" minOccurs="0" type="loadBreakdownType">
                         <xsd:annotation>
-                            <xsd:documentation>
-                                Load brake-down
-                            </xsd:documentation>
+                            <xsd:documentation>Breakdown of the loads by their origin</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -39389,12 +40112,15 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Remaining contributions to aerodynamic coefficients</ddue:para>
+                        <ddue:para>Remaining contributions</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            This node lists the remaining contributions which were not specified so that the sum of the coefficients are equal to the total coefficients.
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Contributions that a breakdown does not cover.
+                                With them, the sum of the breakdown equals the coefficients of the level above.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -39417,12 +40143,15 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Remaining contribution to aerodynamic coefficients</ddue:para>
+                        <ddue:para>Remaining contribution</ddue:para>
                     </ddue:summary>
                     <ddue:remarks>
-                        <ddue:para>
-                            This node lists a remaining contribution which was not specified so that the sum of the coefficients are equal to the total coefficients.
-                        </ddue:para>
+                        <ddue:content>
+                            <ddue:para>
+                                Difference between the coefficients of a level and the sum of its breakdown, separated by its cause.
+                                The coefficients refer to the same reference values as those of the level above.
+                            </ddue:para>
+                        </ddue:content>
                     </ddue:remarks>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -39446,24 +40175,28 @@ cpacs@dlr.de
                     </xsd:element>
                     <xsd:element name="type" minOccurs="0">
                         <xsd:annotation>
-                            <xsd:documentation>Type (numerical/unspecified): "numerical", for example, describes rounding errors to clearly
-                            separate them from other effects currently labelled as "unspecified".
-                            The latter usually summarizes physical effects such as viscosity and should be further described via "description".
-                            The approach is currently being tested in practice in order to derive a robust definition of categories in the future.
-                            </xsd:documentation>
+                            <xsd:documentation>Cause of the contribution</xsd:documentation>
                         </xsd:annotation>
                         <xsd:complexType>
                             <xsd:simpleContent>
                                 <xsd:restriction base="stringBaseType">
-                                    <xsd:enumeration value="numerical"/>
-                                    <xsd:enumeration value="unspecified"/>
+                                    <xsd:enumeration value="numerical">
+                                        <xsd:annotation>
+                                            <xsd:documentation>Numerical effects, e.g. rounding errors</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:enumeration>
+                                    <xsd:enumeration value="unspecified">
+                                        <xsd:annotation>
+                                            <xsd:documentation>Physical effects that are not broken down, e.g. viscous drag. They are explained in the description.</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:enumeration>
                                 </xsd:restriction>
                             </xsd:simpleContent>
                         </xsd:complexType>
                     </xsd:element>
                     <xsd:element name="coefficients" type="aeroCaseCoefficientsType">
                         <xsd:annotation>
-                            <xsd:documentation>Aerodynamic coefficients of the remaining contribution</xsd:documentation>
+                            <xsd:documentation>Aerodynamic coefficients</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -43124,7 +43857,7 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Stiffness</ddue:para>
+                        <ddue:para>Stiffness of a beam</ddue:para>
                     </ddue:summary>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -43134,32 +43867,32 @@ cpacs@dlr.de
                 <xsd:all>
                     <xsd:element name="EA" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Axial stiffness</xsd:documentation>
+                            <xsd:documentation>Axial stiffness [N]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="EIyy" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Bending stiffness around the y-axis</xsd:documentation>
+                            <xsd:documentation>Bending stiffness about the y-axis [N*m^2]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="EIzz" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Bending stiffness around the z-axis</xsd:documentation>
+                            <xsd:documentation>Bending stiffness about the z-axis [N*m^2]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="GIt" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Torsional stiffness</xsd:documentation>
+                            <xsd:documentation>Torsional stiffness [N*m^2]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="G" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Shear modulus</xsd:documentation>
+                            <xsd:documentation>Shear modulus [N/m^2]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="It" type="doubleBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Torsional moment of inertia</xsd:documentation>
+                            <xsd:documentation>Torsion constant [m^4]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>
@@ -44360,7 +45093,7 @@ cpacs@dlr.de
             <xsd:appinfo>
                 <sd:schemaDoc>
                     <ddue:summary>
-                        <ddue:para>Load contribution</ddue:para>
+                        <ddue:para>Contribution to the loads of a load set</ddue:para>
                     </ddue:summary>
                 </sd:schemaDoc>
             </xsd:appinfo>
@@ -44380,32 +45113,32 @@ cpacs@dlr.de
                     </xsd:element>
                     <xsd:element name="fx" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Force in x-direction</xsd:documentation>
+                            <xsd:documentation>Forces in x-direction [N]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="fy" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Force in y-direction</xsd:documentation>
+                            <xsd:documentation>Forces in y-direction [N]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="fz" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Force in z-direction</xsd:documentation>
+                            <xsd:documentation>Forces in z-direction [N]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="mx" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Moment around the x-axis</xsd:documentation>
+                            <xsd:documentation>Moments about the x-axis [Nm]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="my" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Moment around the y-axis</xsd:documentation>
+                            <xsd:documentation>Moments about the y-axis [Nm]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                     <xsd:element name="mz" minOccurs="0" type="doubleVectorBaseType">
                         <xsd:annotation>
-                            <xsd:documentation>Moment around the z-axis</xsd:documentation>
+                            <xsd:documentation>Moments about the z-axis [Nm]</xsd:documentation>
                         </xsd:annotation>
                     </xsd:element>
                 </xsd:all>

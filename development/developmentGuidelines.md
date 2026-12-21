@@ -262,6 +262,16 @@ The figures of the ducts use the assignment below.
 | Mirrored side of a duct | Mirrored |
 | Contour of the component that is cut | Muted, its remaining cross section in muted at a light wash |
 
+The figures of the loads use the assignment below; spars, ribs and the mirrored side keep the colors given above.
+
+| Part | Color |
+| ---------- | ---------- |
+| Load reference line and its points | Series 1 |
+| Load application points and cut load integration points | Ink |
+| Forces, and the part of a component the loads belong to | Series 1, the part as an area wash; the contributions to a force in series 1 light |
+| Moments acting at a point | Series 2 |
+| Load cases compared in a diagram | Series 1 and series 2 for the decisive load cases, muted for the others |
+
 The table grows with the documentation: whoever works on another area adds the assignment of its parts here, in the same form, so that the next author of that area finds it instead of choosing again.
 
 - **§23: Color identifies, text explains. Text is set in ink, never in a series color, and identity never depends on color alone.**
